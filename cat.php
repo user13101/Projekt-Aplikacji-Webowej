@@ -21,7 +21,7 @@ require_once 'includes/header.php';
             <p class="lead"><?php echo esc($cat['description']); ?></p>
             <div class="detail-grid">
                 <article><strong>Rasa: </strong><span><?php echo esc($cat['breed']); ?></span></article>
-                <article><strong>Wiek: </strong><span><?php echo esc($cat['age']); ?> lata</span></article>
+                <article><strong>Wiek: </strong><span><?php echo esc(wiekKota((int)$cat['age'])); ?></span></article>
                 <article><strong>Temperament: </strong><span><?php echo esc($cat['temperament']); ?></span></article>
                 <article><strong>Status: </strong><span><?php echo esc($cat['status']); ?></span></article>
             </div>
