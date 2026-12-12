@@ -35,7 +35,7 @@ require_once 'includes/header.php';
                     <p><?php echo esc($cat['short_description']); ?></p>
                     <div class="meta-list">
                         <span>Rasa: <?php echo esc($cat['breed']); ?></span>
-                        <span>Wiek: <?php echo esc($cat['age']); ?> lata</span>
+                        <span>Wiek: <?php echo esc(wiekKota((int)$cat['age'])); ?></span>
                     </div>
                     <a class="btn btn-primary" href="cat.php?id=<?php echo (int)$cat['id']; ?>">Zobacz profil</a>
                 </div>
