@@ -160,6 +160,20 @@ INSERT INTO `testimonials` (`id`, `author`, `role`, `content`) VALUES
 (3, 'Natalia P.', 'Miłośniczka kotów', 'Nie spodziewaliśmy się, że adopcja tak zmieni nasz dom. Kotek jest cudowny, a cała procedura przebiegła profesjonalnie i z sercem.'),
 (4, 'Olek R.', 'Nowy opiekun kota', 'Widać, że dobro zwierząt jest tutaj najważniejsze. Czuliśmy, że ktoś naprawdę dba o to, gdzie trafiają koty.');
 
+-- --------------------------------------------------------
+
+--
+-- Struktura tabeli dla tabeli `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `login` varchar(50) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Indeksy dla zrzutów tabel
 --
@@ -201,6 +215,13 @@ ALTER TABLE `testimonials`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indeksy dla tabeli `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `login` (`login`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -239,6 +260,12 @@ ALTER TABLE `products`
 --
 ALTER TABLE `testimonials`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

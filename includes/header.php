@@ -1,8 +1,12 @@
 <?php
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/functions.php';
+
 if (!isset($pageTitle)) {
     $pageTitle = 'Kocie Centrum';
 }
 $current = basename($_SERVER['PHP_SELF']);
+$authUser = currentUser();
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -35,16 +39,11 @@ $current = basename($_SERVER['PHP_SELF']);
                     <path d="M60 39H50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
                 </svg>
             </span>
-            <span>
+            <span class="brand-text">
                 <strong>Kocie Centrum</strong>
                 <small>portal miłośników kotów</small>
             </span>
         </a>
-
-        <div style="display:flex;align-items:center;gap:10px;">
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Przełącz motyw" aria-pressed="false">🌙</button>
-            <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="primaryNav">Menu</button>
-        </div>
 
         <nav class="primary-nav" id="primaryNav" aria-label="Główna nawigacja">
             <a href="index.php" class="<?php echo $current === 'index.php' ? 'active' : ''; ?>">Start</a>
@@ -54,6 +53,33 @@ $current = basename($_SERVER['PHP_SELF']);
             <a href="shop.php" class="<?php echo $current === 'shop.php' ? 'active' : ''; ?>">Sklep</a>
             <a href="contact.php" class="<?php echo $current === 'contact.php' ? 'active' : ''; ?>">Kontakt</a>
         </nav>
+
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Przełącz motyw" aria-pressed="false">🌙</button>
+            <button class="mobile-toggle" id="mobileToggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+            <?php if ($authUser): ?>
+                <details class="profile-menu">
+                    <summary class="profile-trigger" aria-label="Menu profilu: <?php echo esc($authUser['login']); ?>">
+                        <span class="profile-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M4 20C4.8 15.8 7.8 13.5 12 13.5C16.2 13.5 19.2 15.8 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="profile-name"><?php echo esc($authUser['login']); ?></span>
+                    </summary>
+                    <div class="profile-dropdown">
+                        <p class="profile-login"><?php echo esc($authUser['login']); ?></p>
+                        <p class="profile-email"><?php echo esc($authUser['email']); ?></p>
+                        <form method="post" action="wyloguj.php">
+                            <button class="profile-logout" type="submit">Wyloguj się</button>
+                        </form>
+                    </div>
+                </details>
+            <?php else: ?>
+                <a class="auth-login" href="logowanie.php">Zaloguj</a>
+            <?php endif; ?>
+        </div>
     </div>
 </header>
 <main id="main-content">
