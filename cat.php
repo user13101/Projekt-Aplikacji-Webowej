@@ -1,12 +1,59 @@
 <?php
 require_once 'config/db.php';
 require_once 'includes/functions.php';
+require_once 'includes/auth.php';
+
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $cat = fetchOne($pdo, "SELECT * FROM cats WHERE id = :id", ['id' => $id]);
 if (!$cat) {
     header('Location: cats.php');
     exit;
 }
+
+$canAdopt = $cat['status'] === 'Dostępny';
+$message = '';
+$errors = [];
+$form = ['name' => '', 'email' => '', 'phone' => '', 'city' => '', 'message' => ''];
+
+if (isset($_GET['wyslano'])) {
+    $message = 'Dziękujemy! Zgłoszenie adopcyjne zostało zapisane. Skontaktujemy się z Tobą w sprawie kolejnych kroków.';
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!$canAdopt) {
+        $errors[] = 'Ten kot nie jest obecnie dostępny do adopcji.';
+    } elseif (!verifyCsrf()) {
+        $errors[] = 'Sesja wygasła lub formularz jest nieprawidłowy. Odśwież stronę i spróbuj ponownie.';
+    } else {
+        $form['name'] = trim($_POST['name'] ?? '');
+        $form['email'] = trim($_POST['email'] ?? '');
+        $form['phone'] = trim($_POST['phone'] ?? '');
+        $form['city'] = trim($_POST['city'] ?? '');
+        $form['message'] = trim($_POST['message'] ?? '');
+
+        if ($form['name'] === '') {
+            $errors[] = 'Podaj imię i nazwisko.';
+        }
+        if ($form['email'] === '' || !filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'Podaj poprawny adres e-mail.';
+        }
+
+        if (!$errors) {
+            $stmt = $pdo->prepare("INSERT INTO adoption_requests (name, email, phone, city, cat_name, message) VALUES (:name, :email, :phone, :city, :cat_name, :message)");
+            $stmt->execute([
+                'name' => $form['name'],
+                'email' => $form['email'],
+                'phone' => $form['phone'],
+                'city' => $form['city'],
+                'cat_name' => $cat['name'],
+                'message' => $form['message'],
+            ]);
+            header('Location: cat.php?id=' . (int)$cat['id'] . '&wyslano=1#adopcja', true, 303);
+            exit;
+        }
+    }
+}
+
 $pageTitle = 'Kocie Centrum | ' . $cat['name'];
 require_once 'includes/header.php';
 ?>
@@ -26,10 +73,85 @@ require_once 'includes/header.php';
                 <article><strong>Status: </strong><span><?php echo esc($cat['status']); ?></span></article>
             </div>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="adoption.php?cat=<?php echo urlencode($cat['name']); ?>">Wypełnij formularz adopcyjny</a>
+                <?php if ($canAdopt): ?>
+                    <a class="btn btn-primary" href="#adopcja">Wypełnij formularz adopcyjny</a>
+                <?php endif; ?>
                 <a class="btn btn-ghost" href="cats.php">Wróć do listy</a>
             </div>
         </div>
+    </div>
+</section>
+
+<section class="section adoption-section" id="adopcja">
+    <div class="container">
+        <?php if ($canAdopt): ?>
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Adopcja</span>
+                    <h2>Adoptuj kota: <?php echo esc($cat['name']); ?></h2>
+                    <p class="section-sub">Wypełnij formularz, a zgłoszenie trafi bezpośrednio do naszego zespołu.</p>
+                </div>
+            </div>
+            <div class="adoption-layout">
+                <div class="glass-card reveal">
+                    <div class="card-body">
+                        <h2>Jak wygląda proces?</h2>
+                        <ol class="step-list">
+                            <li>Wybierz kota z bazy.</li>
+                            <li>Wypełnij formularz adopcyjny.</li>
+                            <li>Poczekaj na kontakt opiekuna.</li>
+                            <li>Umów spotkanie i przygotuj dom.</li>
+                        </ol>
+                        <img src="assets/img/cat-adopt.svg" alt="Ilustracja kota czekającego na adopcję" width="640" height="480" loading="lazy">
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <div class="card-body">
+                        <h2>Wyślij zgłoszenie</h2>
+                        <?php if ($message): ?><div class="alert success"><?php echo esc($message); ?></div><?php endif; ?>
+                        <?php if ($errors): ?>
+                            <div class="alert error">
+                                <?php foreach ($errors as $error): ?><div><?php echo esc($error); ?></div><?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                        <form class="styled-form" method="post" action="cat.php?id=<?php echo (int)$cat['id']; ?>">
+                            <?php echo csrfField(); ?>
+                            <div class="selected-cat">
+                                <span>Wybrany kot</span>
+                                <strong><?php echo esc($cat['name']); ?></strong>
+                            </div>
+                            <label>Imię i nazwisko *
+                                <input type="text" name="name" value="<?php echo esc($form['name']); ?>" required maxlength="120" autocomplete="name">
+                            </label>
+                            <label>Adres e-mail *
+                                <input type="email" name="email" value="<?php echo esc($form['email']); ?>" required maxlength="150" autocomplete="email">
+                            </label>
+                            <label>Telefon
+                                <input type="text" name="phone" value="<?php echo esc($form['phone']); ?>" maxlength="60" autocomplete="tel">
+                            </label>
+                            <label>Miasto
+                                <input type="text" name="city" value="<?php echo esc($form['city']); ?>" maxlength="120" autocomplete="address-level2">
+                            </label>
+                            <label>Dlaczego chcesz adoptować kota?
+                                <textarea name="message" rows="5"><?php echo esc($form['message']); ?></textarea>
+                            </label>
+                            <button class="btn btn-primary" type="submit">Wyślij zgłoszenie</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <?php else: ?>
+            <div class="glass-card reveal">
+                <div class="card-body">
+                    <span class="eyebrow">Adopcja</span>
+                    <h2>Kot <?php echo esc($cat['name']); ?> nie jest obecnie dostępny do adopcji</h2>
+                    <p>Obecny status: <strong><?php echo esc($cat['status']); ?></strong>. Sprawdź pozostałe koty — być może któryś z nich czeka właśnie na Ciebie.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="cats.php">Zobacz dostępne koty</a>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
 <?php require_once 'includes/footer.php'; ?>
