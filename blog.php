@@ -18,7 +18,7 @@ require_once 'includes/header.php';
             <article class="blog-card reveal" id="post-<?php echo (int)$post['id']; ?>">
                 <div class="blog-meta">
                     <span class="tag"><?php echo esc($post['category']); ?></span>
-                    <span><?php echo esc($post['created_at']); ?></span>
+                    <time datetime="<?php echo esc($post['created_at']); ?>" title="<?php echo esc(date('d.m.Y', strtotime($post['created_at']))); ?>"><?php echo esc(czasTemu($post['created_at'])); ?></time>
                 </div>
                 <h2><?php echo esc($post['title']); ?></h2>
                 <p><?php echo esc($post['excerpt']); ?></p>
