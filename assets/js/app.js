@@ -37,7 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     const dark = explicit ? explicit === 'dark' : systemDark;
     if (themeToggle) {
-      themeToggle.textContent = dark ? '☀️' : '🌙';
       themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
       themeToggle.setAttribute('aria-label', dark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
       themeToggle.title = dark ? 'Jasny motyw' : 'Ciemny motyw';
