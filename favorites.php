@@ -64,7 +64,7 @@ require_once 'includes/header.php';
                         <p><?php echo esc($product['description']); ?></p>
                         <div class="product-row">
                             <strong><?php echo number_format((float)$product['price'], 2, ',', ' '); ?> zł</strong>
-                            <button class="btn btn-primary add-cart" type="button" data-product="<?php echo esc($product['name']); ?>">Dodaj</button>
+                            <?php echo cartAddButton((int)$product['id']); ?>
                         </div>
                     </div>
                 </article>
@@ -73,5 +73,4 @@ require_once 'includes/header.php';
         <p class="favorites-empty" data-favorites-empty="products" hidden>Nie masz jeszcze ulubionych produktów. Kliknij serduszko na karcie produktu, aby go dodać.</p>
     </div>
 </section>
-<div class="cart-toast" id="cartToast" aria-live="polite"></div>
 <?php require_once 'includes/footer.php'; ?>

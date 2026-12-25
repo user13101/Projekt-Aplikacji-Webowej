@@ -172,15 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   searchInput?.addEventListener('input', filterCats);
   statusFilter?.addEventListener('change', filterCats);
-  const toast = document.getElementById('cartToast');
-  document.querySelectorAll('.add-cart').forEach(button => {
-    button.addEventListener('click', () => {
-      if (!toast) return;
-      toast.textContent = `Dodano do koszyka: ${button.dataset.product}`;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2400);
-    });
-  });
 
   refreshFavoriteUI();
   document.addEventListener('click', event => {

@@ -9,7 +9,7 @@ require_once 'includes/header.php';
     <div class="container">
         <span class="eyebrow">Sklep</span>
         <h1>Akcesoria inspirowane kocim stylem</h1>
-        <p>Prezentacyjny sklep z kartami produktów, cenami i wyróżnionymi kolekcjami.</p>
+        <p>Wybierz akcesoria dla swojego kota i dodaj je do koszyka po zalogowaniu.</p>
         <?php if (isLoggedIn()): ?>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="dodaj_produkt.php">Dodaj produkt</a>
@@ -21,6 +21,11 @@ require_once 'includes/header.php';
     <?php if (($_GET['dodano'] ?? '') === '1'): ?>
         <div class="container">
             <div class="alert success">Produkt został dodany do sklepu.</div>
+        </div>
+    <?php endif; ?>
+    <?php if (($_GET['koszyk'] ?? '') === '1'): ?>
+        <div class="container">
+            <div class="alert success">Produkt został dodany do koszyka. <a class="text-link" href="koszyk.php">Przejdź do koszyka</a></div>
         </div>
     <?php endif; ?>
     <div class="container card-grid three">
@@ -37,12 +42,11 @@ require_once 'includes/header.php';
                     <p><?php echo esc($product['description']); ?></p>
                     <div class="product-row">
                         <strong><?php echo number_format((float)$product['price'], 2, ',', ' '); ?> zł</strong>
-                        <button class="btn btn-primary add-cart" data-product="<?php echo esc($product['name']); ?>">Dodaj</button>
+                        <?php echo cartAddButton((int)$product['id']); ?>
                     </div>
                 </div>
             </article>
         <?php endforeach; ?>
     </div>
 </section>
-<div class="cart-toast" id="cartToast" aria-live="polite"></div>
 <?php require_once 'includes/footer.php'; ?>

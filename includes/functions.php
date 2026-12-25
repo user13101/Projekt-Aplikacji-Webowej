@@ -56,6 +56,54 @@ function ensureCatViewsColumn(PDO $pdo): void {
     $ensured = true;
 }
 
+function ensureCartTable(PDO $pdo): void {
+    static $ensured = false;
+    if ($ensured) {
+        return;
+    }
+    if (!empty($_SESSION['cart_table_ready'])) {
+        $ensured = true;
+        return;
+    }
+    $stmt = $pdo->query("SHOW TABLES LIKE 'cart_items'");
+    if (!$stmt->fetchColumn()) {
+        $pdo->exec('CREATE TABLE cart_items (
+            id INT(11) NOT NULL AUTO_INCREMENT,
+            user_id INT(11) NOT NULL,
+            product_id INT(11) NOT NULL,
+            quantity INT(11) NOT NULL DEFAULT 1,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY user_product (user_id, product_id),
+            KEY cart_user (user_id),
+            KEY cart_product (product_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        $_SESSION['cart_table_ready'] = true;
+    }
+    $ensured = true;
+}
+
+function cartItemCount(PDO $pdo, int $userId): int {
+    ensureCartTable($pdo);
+    $stmt = $pdo->prepare('SELECT COALESCE(SUM(quantity), 0) FROM cart_items WHERE user_id = :user_id');
+    $stmt->execute(['user_id' => $userId]);
+    return (int)$stmt->fetchColumn();
+}
+
+function cartAddButton(int $productId): string {
+    if (isLoggedIn()) {
+        return '<form class="cart-add-form" method="post" action="koszyk.php">'
+            . csrfField()
+            . '<input type="hidden" name="action" value="add">'
+            . '<input type="hidden" name="product_id" value="' . $productId . '">'
+            . '<button class="btn btn-primary" type="submit">Dodaj do koszyka</button>'
+            . '</form>';
+    }
+    return '<a class="btn btn-primary" href="logowanie.php">Zaloguj, aby kupić</a>';
+}
+
 function favButton(string $type, int $id, string $name, string $extraClass = '', bool $withLabel = false): string {
     $type = $type === 'product' ? 'product' : 'cat';
     $classes = 'fav-btn' . ($extraClass !== '' ? ' ' . $extraClass : '');

@@ -7,6 +7,10 @@ if (!isset($pageTitle)) {
 }
 $current = basename($_SERVER['PHP_SELF']);
 $authUser = currentUser();
+$cartCount = 0;
+if ($authUser && isset($pdo)) {
+    $cartCount = cartItemCount($pdo, (int)$authUser['id']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -54,6 +58,16 @@ $authUser = currentUser();
         </nav>
 
         <div class="header-actions">
+            <?php if ($authUser): ?>
+                <a class="theme-toggle cart-link" href="koszyk.php" aria-label="Koszyk (<?php echo $cartCount; ?>)" title="Koszyk">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-count" <?php echo $cartCount === 0 ? 'hidden' : ''; ?>><?php echo $cartCount; ?></span>
+                </a>
+            <?php endif; ?>
             <a class="theme-toggle favorites-link" href="favorites.php" aria-label="Ulubione" title="Ulubione">
                 <span aria-hidden="true">❤</span>
                 <span class="favorites-count" data-favorites-count hidden>0</span>
