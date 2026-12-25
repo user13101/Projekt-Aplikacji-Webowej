@@ -260,6 +260,14 @@ html[data-theme="dark"] .tag.soft { background: rgba(109, 74, 255, 0.2); color: 
   background: var(--card-solid); border-radius: 22px; padding: 18px; border: 1px solid var(--line);
 }
 .styled-form { display: grid; gap: 14px; }
+.adoption-section .adoption-layout { align-items: start; }
+#adopcja .styled-form label { display: grid; gap: 8px; font-weight: 600; }
+.selected-cat {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 18px; border-radius: 18px; border: 1px dashed var(--line); background: var(--card-solid);
+}
+.selected-cat span { color: var(--muted); font-weight: 500; }
+.selected-cat strong { font-size: 1.05rem; }
 .alert {
   margin-bottom: 16px; padding: 14px 16px; border-radius: 18px; font-weight: 600;
 }
