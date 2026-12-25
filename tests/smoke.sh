@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BASE="${1:-http://localhost/kocie-centrum}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+PHP_BIN="${PHP_BIN:-}"
+if [ -z "$PHP_BIN" ]; then
+    if command -v php >/dev/null 2>&1; then
+        PHP_BIN="$(command -v php)"
+    elif [ -x /opt/lampp/bin/php ]; then
+        PHP_BIN="/opt/lampp/bin/php"
+    else
+        echo "Nie znaleziono PHP" >&2
+        exit 1
+    fi
+fi
+export SMOKE_ROOT="$ROOT"
+
+TMP_DIR="$(mktemp -d)"
+JAR="$TMP_DIR/cookies.txt"
+OUT="$TMP_DIR/out.html"
+LOGIN="smoke_$(date +%s)_$$"
+EMAIL="${LOGIN}@example.com"
+PASSWORD="TestHaslo123!"
+USER_ID=""
+
+db_val() {
+    SMOKE_SQL="$1" SMOKE_PARAMS="${2:-[]}" "$PHP_BIN" -r '
+        require getenv("SMOKE_ROOT") . "/config/db.php";
+        $stmt = $pdo->prepare(getenv("SMOKE_SQL"));
+        $stmt->execute(json_decode(getenv("SMOKE_PARAMS"), true));
+        echo $stmt->fetchColumn();
+    '
+}
+
+db_do() {
+    SMOKE_SQL="$1" SMOKE_PARAMS="${2:-[]}" "$PHP_BIN" -r '
+        require getenv("SMOKE_ROOT") . "/config/db.php";
+        $stmt = $pdo->prepare(getenv("SMOKE_SQL"));
+        $stmt->execute(json_decode(getenv("SMOKE_PARAMS"), true));
+    '
+}
+
+cleanup() {
+    if [ -n "$USER_ID" ]; then
+        db_do "DELETE FROM cart_items WHERE user_id = ?" "[\"$USER_ID\"]" >/dev/null 2>&1 || true
+        db_do "DELETE FROM users WHERE id = ?" "[\"$USER_ID\"]" >/dev/null 2>&1 || true
+    fi
+    rm -rf "$TMP_DIR"
+}
+trap cleanup EXIT
+
+fail() { echo "FAIL: $1" >&2; exit 1; }
+ok() { echo "OK: $1"; }
+extract_token() { grep -oP 'name="csrf_token" value="\K[^"]+' "$OUT" | head -n1; }
+cart_sum() { db_val "SELECT COALESCE(SUM(quantity), 0) FROM cart_items WHERE user_id = ? AND product_id = ?" "[\"$USER_ID\",$1]"; }
+
+for page in index.php cats.php shop.php favorites.php blog.php contact.php; do
+    code=$(curl -sS -o "$OUT" -w '%{http_code}' "$BASE/$page")
+    [ "$code" = "200" ] || fail "$page zwraca $code zamiast 200"
+done
+ok "strony publiczne zwracają 200"
+
+code=$(curl -sS -o "$OUT" -w '%{http_code}' "$BASE/404.php")
+grep -q 'Ups' "$OUT" || fail "strona 404 nie zawiera komunikatu"
+[ "$code" = "404" ] || fail "404.php zwraca $code zamiast 404"
+ok "strona 404 działa"
+
+for page in koszyk.php dodaj_kota.php dodaj_produkt.php; do
+    code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/$page")
+    loc=$(curl -sS -o /dev/null -w '%{redirect_url}' "$BASE/$page")
+    [ "$code" = "302" ] || fail "$page dla gościa zwraca $code zamiast 302"
+    [[ "$loc" == *"logowanie.php" ]] || fail "$page nie przekierowuje na logowanie ($loc)"
+done
+ok "strony chronione przekierowują gościa na logowanie"
+
+code=$(curl -sS -c "$JAR" -b "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/rejestracja.php" \
+    --data-urlencode "login=$LOGIN" \
+    --data-urlencode "email=$EMAIL" \
+    --data-urlencode "password=$PASSWORD" \
+    --data-urlencode "password_confirm=$PASSWORD")
+[ "$code" = "303" ] || fail "rejestracja zwróciła $code zamiast 303"
+USER_ID=$(db_val "SELECT id FROM users WHERE login = ?" "[\"$LOGIN\"]")
+[ -n "$USER_ID" ] || fail "nie utworzono użytkownika testowego"
+ok "rejestracja tworzy konto testowe"
+
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/shop.php"
+grep -q 'cart-add-form' "$OUT" || fail "brak formularza dodawania do koszyka"
+grep -q 'class="theme-toggle cart-link"' "$OUT" || fail "brak ikony koszyka w nagłówku"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF"
+
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/wyloguj.php")
+[ "$code" = "303" ] || fail "wylogowanie zwróciło $code zamiast 303"
+code=$(curl -sS -b "$JAR" -o /dev/null -w '%{http_code}' "$BASE/koszyk.php")
+[ "$code" = "302" ] || fail "po wylogowaniu koszyk nie przekierowuje na logowanie"
+
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/logowanie.php" \
+    --data-urlencode "login=$LOGIN" --data-urlencode "password=zle-haslo")
+[ "$code" = "200" ] || fail "błędne logowanie zwróciło $code zamiast 200"
+grep -q 'Nieprawidłowy login lub hasło' "$OUT" || fail "brak komunikatu o błędnym logowaniu"
+
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/logowanie.php" \
+    --data-urlencode "login=$LOGIN" --data-urlencode "password=$PASSWORD")
+[ "$code" = "303" ] || fail "poprawne logowanie zwróciło $code zamiast 303"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/shop.php"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF po zalogowaniu"
+ok "logowanie i wylogowanie działają"
+
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=zly" --data-urlencode "action=add" --data-urlencode "product_id=1")
+[ "$code" = "200" ] || fail "błędny CSRF zwrócił $code zamiast 200"
+grep -q 'Sesja wygasła' "$OUT" || fail "brak komunikatu o błędnym CSRF"
+[ "$(db_val "SELECT COUNT(*) FROM cart_items WHERE user_id = ?" "[\"$USER_ID\"]")" = "0" ] || fail "błędny CSRF dodał produkt"
+ok "błędny token CSRF jest odrzucany"
+
+loc=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{redirect_url}' -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "action=add" --data-urlencode "product_id=1")
+[[ "$loc" == *"/shop.php?koszyk=1" ]] || fail "dodanie produktu nie przekierowało na sklep ($loc)"
+[ "$(cart_sum 1)" = "1" ] || fail "ilość produktu 1 po dodaniu nie wynosi 1"
+
+curl -sS -b "$JAR" -o /dev/null -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "action=add" --data-urlencode "product_id=1"
+curl -sS -b "$JAR" -o /dev/null -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "action=add" --data-urlencode "product_id=2"
+[ "$(cart_sum 1)" = "2" ] || fail "ponowne dodanie produktu 1 nie zwiększyło ilości do 2"
+[ "$(cart_sum 2)" = "1" ] || fail "dodanie produktu 2 nie zapisało ilości 1"
+ok "dodawanie produktów do koszyka działa"
+
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/koszyk.php"
+grep -q 'Liczba produktów:' "$OUT" || fail "brak podsumowania koszyka"
+grep -q 'Razem:' "$OUT" || fail "brak sumy koszyka"
+ok "strona koszyka wyświetla pozycje i podsumowanie"
+
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "action=update" --data-urlencode "product_id=1" --data-urlencode "quantity=100")
+[ "$code" = "200" ] || fail "niepoprawna ilość zwróciła $code zamiast 200"
+grep -q 'Wybierz ilość od 1 do 99' "$OUT" || fail "brak komunikatu walidacji ilości"
+[ "$(cart_sum 1)" = "2" ] || fail "niepoprawna ilość została zapisana"
+ok "walidacja ilości odrzuca wartość poza zakresem"
+
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "action=update" --data-urlencode "product_id=1" --data-urlencode "quantity=5")
+[ "$code" = "303" ] || fail "aktualizacja ilości zwróciła $code zamiast 303"
+[ "$(cart_sum 1)" = "5" ] || fail "ilość produktu 1 nie została zaktualizowana do 5"
+
+curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "action=remove" --data-urlencode "product_id=2"
+[ "$(cart_sum 2)" = "0" ] || fail "produkt 2 nie został usunięty"
+
+curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/koszyk.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "action=clear"
+[ "$(db_val "SELECT COUNT(*) FROM cart_items WHERE user_id = ?" "[\"$USER_ID\"]")" = "0" ] || fail "koszyk nie został wyczyszczony"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/koszyk.php"
+grep -q 'Koszyk jest pusty' "$OUT" || fail "brak widoku pustego koszyka"
+ok "zmiana ilości, usuwanie i czyszczenie koszyka działają"
+
+echo "Wszystkie testy smoke zakończone sukcesem."
