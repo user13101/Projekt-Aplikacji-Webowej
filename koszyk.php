@@ -140,20 +140,28 @@ require_once 'includes/header.php';
                             <strong><?php echo number_format((float)$item['price'], 2, ',', ' '); ?> zł / szt.</strong>
                         </div>
                         <div class="cart-controls">
+                            <div class="cart-actions-row">
+                                <form class="cart-qty-form" method="post" action="koszyk.php">
+                                    <?php echo csrfField(); ?>
+                                    <input type="hidden" name="action" value="update">
+                                    <input type="hidden" name="product_id" value="<?php echo (int)$item['id']; ?>">
+                                    <input type="number" name="quantity" value="<?php echo $quantity; ?>" min="1" max="99" required aria-label="Ilość: <?php echo esc($item['name']); ?>">
+                                    <button class="btn btn-ghost" type="submit">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                        Zmień
+                                    </button>
+                                </form>
+                                <form class="cart-remove-form" method="post" action="koszyk.php">
+                                    <?php echo csrfField(); ?>
+                                    <input type="hidden" name="action" value="remove">
+                                    <input type="hidden" name="product_id" value="<?php echo (int)$item['id']; ?>">
+                                    <button class="btn btn-ghost" type="submit">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                                        Usuń
+                                    </button>
+                                </form>
+                            </div>
                             <strong><?php echo number_format((float)$item['price'] * $quantity, 2, ',', ' '); ?> zł</strong>
-                            <form class="cart-qty-form" method="post" action="koszyk.php">
-                                <?php echo csrfField(); ?>
-                                <input type="hidden" name="action" value="update">
-                                <input type="hidden" name="product_id" value="<?php echo (int)$item['id']; ?>">
-                                <input type="number" name="quantity" value="<?php echo $quantity; ?>" min="1" max="99" required aria-label="Ilość: <?php echo esc($item['name']); ?>">
-                                <button class="btn btn-ghost" type="submit">Zmień</button>
-                            </form>
-                            <form method="post" action="koszyk.php">
-                                <?php echo csrfField(); ?>
-                                <input type="hidden" name="action" value="remove">
-                                <input type="hidden" name="product_id" value="<?php echo (int)$item['id']; ?>">
-                                <button class="btn btn-ghost" type="submit">Usuń</button>
-                            </form>
                         </div>
                     </article>
                 <?php endforeach; ?>
