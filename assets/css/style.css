@@ -342,13 +342,16 @@ html[data-theme="dark"] .tag.soft { background: rgba(109, 74, 255, 0.2); color: 
 .cart-thumb { width: 96px; height: 96px; object-fit: cover; border-radius: 18px; }
 .cart-info h3 { margin: 8px 0 6px; }
 .cart-info p { margin: 0 0 8px; color: var(--muted); }
-.cart-controls { display: grid; gap: 8px; justify-items: end; text-align: right; }
+.cart-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; }
+.cart-actions-row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
 .cart-qty-form { display: flex; gap: 8px; align-items: center; margin: 0; }
+.cart-remove-form { margin: 0; }
 .cart-qty-form input[type="number"] {
-  width: 76px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--input-bg); color: var(--text);
+  width: 72px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--input-bg); color: var(--text); text-align: center;
 }
-.cart-controls .btn { min-height: 40px; padding: 10px 14px; }
+.cart-actions-row .btn { min-height: 40px; padding: 10px 14px; white-space: nowrap; }
+.cart-actions-row .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 .cart-summary {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px;
 }
@@ -408,9 +411,12 @@ html[data-theme="dark"] .tag.soft { background: rgba(109, 74, 255, 0.2); color: 
   .form-grid { grid-template-columns: 1fr; }
   .cart-item { grid-template-columns: 72px minmax(0, 1fr); }
   .cart-thumb { width: 72px; height: 72px; }
-  .cart-controls { grid-column: 1 / -1; justify-items: stretch; text-align: left; }
-  .cart-qty-form { justify-content: space-between; }
-  .cart-qty-form .btn, .cart-controls .btn, .cart-summary .btn { width: 100%; }
+  .cart-controls { grid-column: 1 / -1; align-items: flex-start; text-align: left; }
+  .cart-actions-row { width: 100%; flex-wrap: nowrap; gap: 6px; }
+  .cart-qty-form { gap: 6px; }
+  .cart-qty-form input[type="number"] { width: 64px; }
+  .cart-actions-row .btn { width: auto; padding: 10px 12px; }
+  .cart-summary .btn { width: 100%; }
   .cart-summary-actions { flex-direction: column; align-items: stretch; }
 }
 @media (max-width: 480px) {
