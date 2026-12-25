@@ -16,13 +16,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const profileMenu = document.querySelector('.profile-menu');
+  if (profileMenu) {
+    document.addEventListener('click', event => {
+      if (profileMenu.open && !profileMenu.contains(event.target)) {
+        profileMenu.open = false;
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && profileMenu.open) {
+        profileMenu.open = false;
+        profileMenu.querySelector('summary')?.focus();
+      }
+    });
+  }
+
   const themeToggle = document.getElementById('themeToggle');
   const applyThemeState = () => {
     const explicit = document.documentElement.dataset.theme;
     const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     const dark = explicit ? explicit === 'dark' : systemDark;
     if (themeToggle) {
-      themeToggle.textContent = dark ? '☀️' : '🌙';
       themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
       themeToggle.setAttribute('aria-label', dark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
       themeToggle.title = dark ? 'Jasny motyw' : 'Ciemny motyw';
