@@ -33,7 +33,7 @@ require_once 'includes/header.php';
 </section>
 <section class="section">
     <div class="container adoption-layout">
-        <article class="glass-card reveal">
+        <article class="glass-card">
             <div class="card-body">
                 <h2>Dane kontaktowe</h2>
                 <p>E-mail: kontakt@kociecentrum.local</p>
@@ -42,7 +42,7 @@ require_once 'includes/header.php';
                 <img src="assets/img/cat-contact.svg" alt="Ilustracja kota z listem" width="640" height="480" loading="lazy">
             </div>
         </article>
-        <article class="glass-card reveal">
+        <article class="glass-card">
             <div class="card-body">
                 <h2>Napisz wiadomość</h2>
                 <?php if ($message): ?><div class="alert success"><?php echo esc($message); ?></div><?php endif; ?>

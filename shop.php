@@ -25,7 +25,7 @@ require_once 'includes/header.php';
     <?php endif; ?>
     <div class="container card-grid three">
         <?php foreach ($products as $product): ?>
-            <article class="glass-card product-card reveal">
+            <article class="glass-card product-card">
                 <?php echo favButton('product', (int)$product['id'], $product['name']); ?>
                 <img class="card-thumb" src="<?php echo esc($product['image']); ?>" alt="<?php echo esc($product['name']); ?>" width="600" height="420" loading="lazy">
                 <div class="card-body">

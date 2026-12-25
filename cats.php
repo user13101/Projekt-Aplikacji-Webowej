@@ -29,7 +29,7 @@ require_once 'includes/header.php';
     </div>
     <div class="container card-grid three" id="catGrid">
         <?php foreach ($cats as $cat): ?>
-            <article class="glass-card cat-item reveal" data-name="<?php echo esc(strtolower($cat['name'])); ?>" data-breed="<?php echo esc(strtolower($cat['breed'])); ?>" data-status="<?php echo esc($cat['status']); ?>">
+            <article class="glass-card cat-item" data-name="<?php echo esc(strtolower($cat['name'])); ?>" data-breed="<?php echo esc(strtolower($cat['breed'])); ?>" data-status="<?php echo esc($cat['status']); ?>">
                 <?php echo favButton('cat', (int)$cat['id'], $cat['name']); ?>
                 <img class="card-thumb" src="<?php echo esc($cat['image']); ?>" alt="<?php echo esc($cat['name']); ?>" width="600" height="420" loading="lazy">
                 <div class="card-body">

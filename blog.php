@@ -15,7 +15,7 @@ require_once 'includes/header.php';
 <section class="section">
     <div class="container blog-layout">
         <?php foreach ($posts as $post): ?>
-            <article class="blog-card reveal" id="post-<?php echo (int)$post['id']; ?>">
+            <article class="blog-card" id="post-<?php echo (int)$post['id']; ?>">
                 <div class="blog-meta">
                     <span class="tag"><?php echo esc($post['category']); ?></span>
                     <time datetime="<?php echo esc($post['created_at']); ?>" title="<?php echo esc(date('d.m.Y', strtotime($post['created_at']))); ?>"><?php echo esc(czasTemu($post['created_at'])); ?></time>
