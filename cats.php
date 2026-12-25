@@ -10,6 +10,11 @@ require_once 'includes/header.php';
         <span class="eyebrow">Baza kotów</span>
         <h1>Poznaj nasze koty i ich osobowości</h1>
         <p>Każdy profil zawiera rasę, wiek, temperament, status adopcji oraz formularz adopcyjny dostępny od razu na stronie kota.</p>
+        <?php if (isLoggedIn()): ?>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="dodaj_kota.php">Dodaj kota</a>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
 <section class="section">
@@ -25,6 +30,7 @@ require_once 'includes/header.php';
     <div class="container card-grid three" id="catGrid">
         <?php foreach ($cats as $cat): ?>
             <article class="glass-card cat-item reveal" data-name="<?php echo esc(strtolower($cat['name'])); ?>" data-breed="<?php echo esc(strtolower($cat['breed'])); ?>" data-status="<?php echo esc($cat['status']); ?>">
+                <?php echo favButton('cat', (int)$cat['id'], $cat['name']); ?>
                 <img class="card-thumb" src="<?php echo esc($cat['image']); ?>" alt="<?php echo esc($cat['name']); ?>" width="600" height="420" loading="lazy">
                 <div class="card-body">
                     <div class="tag-row">

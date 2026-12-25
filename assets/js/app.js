@@ -6,6 +6,100 @@ function losujKota() {
     });
 }
 
+const FAVORITES_KEY = 'kocieFavoritesV1';
+
+function readFavorites() {
+  const empty = { cats: [], products: [] };
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '{}');
+    const normalize = value => Array.isArray(value)
+      ? Array.from(new Set(value.map(Number).filter(id => Number.isInteger(id) && id > 0)))
+      : [];
+    return {
+      cats: normalize(raw.cats),
+      products: normalize(raw.products),
+    };
+  } catch (e) {
+    return empty;
+  }
+}
+
+function writeFavorites(data) {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+function favoritesKeyForType(type) {
+  return type === 'product' ? 'products' : 'cats';
+}
+
+function isFavorite(data, type, id) {
+  return data[favoritesKeyForType(type)].includes(Number(id));
+}
+
+function toggleFavorite(data, type, id) {
+  const key = favoritesKeyForType(type);
+  const numId = Number(id);
+  const set = new Set(data[key]);
+  let active = false;
+  if (set.has(numId)) {
+    set.delete(numId);
+  } else {
+    set.add(numId);
+    active = true;
+  }
+  data[key] = Array.from(set);
+  return active;
+}
+
+function updateFavoriteButton(button, active) {
+  button.classList.toggle('is-active', active);
+  button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  const name = button.dataset.favName || '';
+  const label = (active ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') + (name ? `: ${name}` : '');
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  const text = button.querySelector('.fav-btn-label');
+  if (text) text.textContent = active ? 'W ulubionych' : 'Do ulubionych';
+}
+
+function refreshFavoritesPage(data) {
+  const page = document.getElementById('favoritesPage');
+  if (!page) return;
+  let visibleCats = 0;
+  let visibleProducts = 0;
+  page.querySelectorAll('.favorite-item').forEach(item => {
+    const visible = isFavorite(data, item.dataset.favType, item.dataset.favId);
+    item.hidden = !visible;
+    if (visible) {
+      if (item.dataset.favType === 'product') visibleProducts++;
+      else visibleCats++;
+    }
+  });
+  page.querySelectorAll('[data-favorites-empty]').forEach(el => {
+    const count = el.dataset.favoritesEmpty === 'products' ? visibleProducts : visibleCats;
+    el.hidden = count > 0;
+  });
+}
+
+function refreshFavoriteUI(data = readFavorites()) {
+  document.querySelectorAll('[data-favorite]').forEach(button => {
+    updateFavoriteButton(button, isFavorite(data, button.dataset.favType, button.dataset.favId));
+  });
+  const total = data.cats.length + data.products.length;
+  document.querySelectorAll('[data-favorites-count]').forEach(el => {
+    el.textContent = total > 99 ? '99+' : String(total);
+    el.hidden = total === 0;
+  });
+  document.querySelectorAll('.favorites-link').forEach(link => {
+    const label = total ? `Ulubione (${total})` : 'Ulubione';
+    link.setAttribute('aria-label', label);
+    link.title = label;
+  });
+  refreshFavoritesPage(data);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.getElementById('primaryNav');
   const toggle = document.getElementById('mobileToggle');
@@ -97,4 +191,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { threshold: 0.15 });
   reveals.forEach(el => observer.observe(el));
+
+  refreshFavoriteUI();
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('[data-favorite]');
+    if (!button) return;
+    const data = readFavorites();
+    toggleFavorite(data, button.dataset.favType, button.dataset.favId);
+    writeFavorites(data);
+    refreshFavoriteUI(data);
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === FAVORITES_KEY) refreshFavoriteUI();
+  });
 });
