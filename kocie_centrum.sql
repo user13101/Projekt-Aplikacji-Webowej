@@ -66,6 +66,20 @@ INSERT INTO `blog_posts` (`id`, `title`, `category`, `excerpt`, `content`, `crea
 -- --------------------------------------------------------
 
 --
+-- Struktura tabeli dla tabeli `cart_items`
+--
+
+CREATE TABLE `cart_items` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Struktura tabeli dla tabeli `cats`
 --
 
@@ -192,6 +206,15 @@ ALTER TABLE `blog_posts`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indeksy dla tabeli `cart_items`
+--
+ALTER TABLE `cart_items`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `user_product` (`user_id`,`product_id`),
+  ADD KEY `cart_user` (`user_id`),
+  ADD KEY `cart_product` (`product_id`);
+
+--
 -- Indeksy dla tabeli `cats`
 --
 ALTER TABLE `cats`
@@ -237,6 +260,12 @@ ALTER TABLE `adoption_requests`
 --
 ALTER TABLE `blog_posts`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `cart_items`
+--
+ALTER TABLE `cart_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT for table `cats`
