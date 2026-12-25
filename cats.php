@@ -3,6 +3,21 @@ $pageTitle = 'Kocie Centrum | Baza kotów';
 require_once 'config/db.php';
 require_once 'includes/functions.php';
 $cats = fetchAll($pdo, "SELECT * FROM cats ORDER BY name ASC");
+$totalCatViews = 0;
+$mostViewedName = '';
+$mostViewedViews = 0;
+$availableCats = 0;
+foreach ($cats as $cat) {
+    $views = (int)($cat['views'] ?? 0);
+    $totalCatViews += $views;
+    if ($views > $mostViewedViews) {
+        $mostViewedViews = $views;
+        $mostViewedName = $cat['name'];
+    }
+    if ($cat['status'] === 'Dostępny') {
+        $availableCats++;
+    }
+}
 require_once 'includes/header.php';
 ?>
 <section class="page-hero compact">
@@ -18,6 +33,24 @@ require_once 'includes/header.php';
     </div>
 </section>
 <section class="section">
+    <div class="container stats-grid">
+        <div class="stat-card">
+            <strong><?php echo count($cats); ?></strong>
+            <span>kotów w bazie</span>
+        </div>
+        <div class="stat-card">
+            <strong><?php echo $availableCats; ?></strong>
+            <span>dostępnych do adopcji</span>
+        </div>
+        <div class="stat-card">
+            <strong><?php echo $totalCatViews; ?></strong>
+            <span>łącznych wyświetleń profili</span>
+        </div>
+        <div class="stat-card">
+            <strong><?php echo $mostViewedViews > 0 ? esc($mostViewedName) : '—'; ?></strong>
+            <span>najczęściej oglądany kot</span>
+        </div>
+    </div>
     <div class="container filter-bar">
         <input type="text" id="catSearch" placeholder="Wyszukaj kota po imieniu lub rasie..." aria-label="Wyszukaj kota">
         <select id="statusFilter" aria-label="Filtruj po statusie">
@@ -42,6 +75,7 @@ require_once 'includes/header.php';
                     <div class="meta-list">
                         <span>Rasa: <?php echo esc($cat['breed']); ?></span>
                         <span>Wiek: <?php echo esc(wiekKota((int)$cat['age'])); ?></span>
+                        <span>Wyświetlenia: <?php echo (int)($cat['views'] ?? 0); ?></span>
                     </div>
                     <a class="btn btn-primary" href="cat.php?id=<?php echo (int)$cat['id']; ?>"><?php echo $cat['status'] === 'Dostępny' ? 'Poznaj i adoptuj' : 'Zobacz profil'; ?></a>
                 </div>
