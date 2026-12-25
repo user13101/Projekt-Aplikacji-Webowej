@@ -73,6 +73,7 @@ require_once 'includes/header.php';
                 <article><strong>Status: </strong><span><?php echo esc($cat['status']); ?></span></article>
             </div>
             <div class="hero-actions">
+                <?php echo favButton('cat', (int)$cat['id'], $cat['name'], 'fav-btn-hero', true); ?>
                 <?php if ($canAdopt): ?>
                     <a class="btn btn-primary" href="#adopcja">Wypełnij formularz adopcyjny</a>
                 <?php endif; ?>

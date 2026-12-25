@@ -15,6 +15,6 @@
         </div>
     </div>
 </footer>
-<script src="assets/js/app.js" defer></script>
+<script src="assets/js/app.js?v=<?php echo (int)(@filemtime(__DIR__ . '/../assets/js/app.js') ?: time()); ?>" defer></script>
 </body>
 </html>

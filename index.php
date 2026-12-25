@@ -36,6 +36,7 @@ require_once 'includes/header.php';
     <div class="container card-grid three">
         <?php foreach ($featuredCats as $cat): ?>
             <article class="glass-card reveal">
+                <?php echo favButton('cat', (int)$cat['id'], $cat['name']); ?>
                 <img class="card-thumb" src="<?php echo esc($cat['image']); ?>" alt="<?php echo esc($cat['name']); ?>" width="600" height="420" loading="lazy">
                 <div class="card-body">
                     <div class="tag-row">

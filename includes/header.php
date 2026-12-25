@@ -20,7 +20,7 @@ $authUser = currentUser();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=<?php echo (int)(@filemtime(__DIR__ . '/../assets/css/style.css') ?: time()); ?>">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
@@ -54,7 +54,10 @@ $authUser = currentUser();
         </nav>
 
         <div class="header-actions">
-            <a class="theme-toggle" href="favorites.php" aria-label="Polubione" title="Polubione">❤</a>
+            <a class="theme-toggle favorites-link" href="favorites.php" aria-label="Ulubione" title="Ulubione">
+                <span aria-hidden="true">❤</span>
+                <span class="favorites-count" data-favorites-count hidden>0</span>
+            </a>
             <button class="theme-toggle" id="themeToggle" type="button" aria-label="Przełącz motyw" aria-pressed="false">
                 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>

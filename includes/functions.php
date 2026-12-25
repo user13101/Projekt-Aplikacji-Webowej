@@ -39,6 +39,23 @@ function odmiana(int $liczba, string $pojedyncza, string $mnoga2, string $mnoga5
     return $liczba . ' ' . $mnoga5;
 }
 
+function postString(string $key): string {
+    $value = $_POST[$key] ?? '';
+    return is_string($value) ? trim($value) : '';
+}
+
+function favButton(string $type, int $id, string $name, string $extraClass = '', bool $withLabel = false): string {
+    $type = $type === 'product' ? 'product' : 'cat';
+    $classes = 'fav-btn' . ($extraClass !== '' ? ' ' . $extraClass : '');
+    $label = 'Dodaj do ulubionych: ' . $name;
+    $html = '<button class="' . esc($classes) . '" type="button" data-favorite data-fav-type="' . $type . '" data-fav-id="' . $id . '" data-fav-name="' . esc($name) . '" aria-label="' . esc($label) . '" aria-pressed="false" title="' . esc($label) . '">';
+    $html .= '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+    if ($withLabel) {
+        $html .= '<span class="fav-btn-label">Do ulubionych</span>';
+    }
+    return $html . '</button>';
+}
+
 function czasTemu(string $data): string {
     $timestamp = strtotime($data);
     if ($timestamp === false) {
