@@ -49,15 +49,17 @@ jobs:
 
       - name: Testy integracyjne
         run: |
-          php -S 127.0.0.1:8080 -t . > /tmp/php-server.log 2>&1 &
+          php -S 127.0.0.1:8080 router.php > /tmp/php-server.log 2>&1 &
           SERVER_PID=$!
           sleep 1
           set +e
           bash tests/smoke.sh http://127.0.0.1:8080
-          TEST_STATUS=$?
+          SMOKE_STATUS=$?
+          bash tests/api.sh http://127.0.0.1:8080
+          API_STATUS=$?
           set -e
           kill "$SERVER_PID" 2>/dev/null || true
-          if [ "$TEST_STATUS" -ne 0 ]; then
+          if [ "$SMOKE_STATUS" -ne 0 ] || [ "$API_STATUS" -ne 0 ]; then
             cat /tmp/php-server.log
-            exit "$TEST_STATUS"
+            exit 1
           fi

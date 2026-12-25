@@ -6,6 +6,43 @@ function losujKota() {
     });
 }
 
+function apiFetch(url, options = {}) {
+  const config = {
+    credentials: 'same-origin',
+    ...options,
+    headers: {
+      Accept: 'application/json',
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.headers || {}),
+    },
+  };
+  return fetch(url, config).then(async response => {
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (e) {}
+    if (!response.ok) {
+      const details = data.errors ? Object.values(data.errors)[0] : '';
+      throw new Error(details || data.error || 'Nie udało się wykonać operacji.');
+    }
+    return data;
+  });
+}
+
+function formCsrfToken(form) {
+  return form?.querySelector('input[name="csrf_token"]')?.value || '';
+}
+
+function updateCartCounter(count) {
+  const badge = document.querySelector('.cart-count');
+  if (!badge) return;
+  const value = Number(count) || 0;
+  badge.textContent = String(value);
+  badge.hidden = value === 0;
+  const link = badge.closest('.cart-link');
+  if (link) link.setAttribute('aria-label', `Koszyk (${value})`);
+}
+
 const FAVORITES_KEY = 'kocieFavoritesV1';
 
 function readFavorites() {
@@ -184,5 +221,89 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   window.addEventListener('storage', event => {
     if (event.key === FAVORITES_KEY) refreshFavoriteUI();
+  });
+
+  document.addEventListener('submit', event => {
+    const addForm = event.target.closest('.cart-add-form');
+    if (addForm) {
+      event.preventDefault();
+      const productId = Number(addForm.querySelector('input[name="product_id"]')?.value || 0);
+      const button = addForm.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      apiFetch('api/cart/items', {
+        method: 'POST',
+        headers: { 'X-CSRF-Token': formCsrfToken(addForm) },
+        body: JSON.stringify({ product_id: productId, quantity: 1 }),
+      })
+        .then(data => {
+          updateCartCounter(data.cart?.total_quantity ?? 0);
+          window.location.href = 'shop.php?koszyk=1';
+        })
+        .catch(error => {
+          if (button) button.disabled = false;
+          window.alert(error.message);
+        });
+      return;
+    }
+
+    const quantityForm = event.target.closest('.cart-qty-form');
+    if (quantityForm) {
+      event.preventDefault();
+      const productId = Number(quantityForm.querySelector('input[name="product_id"]')?.value || 0);
+      const quantity = Number(quantityForm.querySelector('input[name="quantity"]')?.value || 0);
+      const button = quantityForm.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      apiFetch(`api/cart/items/${productId}`, {
+        method: 'PUT',
+        headers: { 'X-CSRF-Token': formCsrfToken(quantityForm) },
+        body: JSON.stringify({ quantity }),
+      })
+        .then(() => {
+          window.location.href = 'koszyk.php?status=zaktualizowano';
+        })
+        .catch(error => {
+          if (button) button.disabled = false;
+          window.alert(error.message);
+        });
+      return;
+    }
+
+    const removeForm = event.target.closest('.cart-remove-form');
+    if (removeForm) {
+      event.preventDefault();
+      const productId = Number(removeForm.querySelector('input[name="product_id"]')?.value || 0);
+      const button = removeForm.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      apiFetch(`api/cart/items/${productId}`, {
+        method: 'DELETE',
+        headers: { 'X-CSRF-Token': formCsrfToken(removeForm) },
+      })
+        .then(() => {
+          window.location.href = 'koszyk.php?status=usunieto';
+        })
+        .catch(error => {
+          if (button) button.disabled = false;
+          window.alert(error.message);
+        });
+      return;
+    }
+
+    const clearForm = event.target.closest('.cart-clear-form');
+    if (clearForm) {
+      event.preventDefault();
+      const button = clearForm.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      apiFetch('api/cart', {
+        method: 'DELETE',
+        headers: { 'X-CSRF-Token': formCsrfToken(clearForm) },
+      })
+        .then(() => {
+          window.location.href = 'koszyk.php?status=wyczyszczono';
+        })
+        .catch(error => {
+          if (button) button.disabled = false;
+          window.alert(error.message);
+        });
+    }
   });
 });
