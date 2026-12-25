@@ -21,7 +21,7 @@ require_once __DIR__ . '/includes/header.php';
         <article class="glass-card reveal">
             <div class="card-body">
                 <h2>Przydatne linki</h2>
-                <p>Możesz przejść do <a class="text-link" href="adoption.php">adopcji</a>, <a class="text-link" href="blog.php">poradnika</a> lub <a class="text-link" href="shop.php">sklepu</a>.</p>
+                <p>Możesz przejść do <a class="text-link" href="cats.php">kotów do adopcji</a>, <a class="text-link" href="blog.php">poradnika</a> lub <a class="text-link" href="shop.php">sklepu</a>.</p>
             </div>
         </article>
     </div>

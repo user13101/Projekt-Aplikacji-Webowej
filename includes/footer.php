@@ -9,7 +9,6 @@
             <h4>Sekcje</h4>
             <ul>
                 <li><a href="cats.php">Baza kotów</a></li>
-                <li><a href="adoption.php">Adopcje</a></li>
                 <li><a href="blog.php">Poradnik</a></li>
                 <li><a href="shop.php">Sklep</a></li>
             </ul>

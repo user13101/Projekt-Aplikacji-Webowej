@@ -48,7 +48,6 @@ $authUser = currentUser();
         <nav class="primary-nav" id="primaryNav" aria-label="Główna nawigacja">
             <a href="index.php" class="<?php echo $current === 'index.php' ? 'active' : ''; ?>">Start</a>
             <a href="cats.php" class="<?php echo $current === 'cats.php' ? 'active' : ''; ?>">Koty</a>
-            <a href="adoption.php" class="<?php echo $current === 'adoption.php' ? 'active' : ''; ?>">Adopcje</a>
             <a href="blog.php" class="<?php echo $current === 'blog.php' ? 'active' : ''; ?>">Poradnik</a>
             <a href="shop.php" class="<?php echo $current === 'shop.php' ? 'active' : ''; ?>">Sklep</a>
             <a href="contact.php" class="<?php echo $current === 'contact.php' ? 'active' : ''; ?>">Kontakt</a>

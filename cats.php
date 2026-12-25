@@ -9,7 +9,7 @@ require_once 'includes/header.php';
     <div class="container">
         <span class="eyebrow">Baza kotów</span>
         <h1>Poznaj nasze koty i ich osobowości</h1>
-        <p>Każdy profil zawiera rasę, wiek, temperament, status adopcji oraz zdjęcie.</p>
+        <p>Każdy profil zawiera rasę, wiek, temperament, status adopcji oraz formularz adopcyjny dostępny od razu na stronie kota.</p>
     </div>
 </section>
 <section class="section">
@@ -37,7 +37,7 @@ require_once 'includes/header.php';
                         <span>Rasa: <?php echo esc($cat['breed']); ?></span>
                         <span>Wiek: <?php echo esc(wiekKota((int)$cat['age'])); ?></span>
                     </div>
-                    <a class="btn btn-primary" href="cat.php?id=<?php echo (int)$cat['id']; ?>">Zobacz profil</a>
+                    <a class="btn btn-primary" href="cat.php?id=<?php echo (int)$cat['id']; ?>"><?php echo $cat['status'] === 'Dostępny' ? 'Poznaj i adoptuj' : 'Zobacz profil'; ?></a>
                 </div>
             </article>
         <?php endforeach; ?>
