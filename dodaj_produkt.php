@@ -96,7 +96,7 @@ require_once 'includes/header.php';
 </section>
 <section class="section">
     <div class="container auth-wrap">
-        <article class="glass-card form-card reveal">
+        <article class="glass-card form-card">
             <div class="card-body">
                 <h2>Nowy produkt</h2>
                 <?php if ($errors): ?>

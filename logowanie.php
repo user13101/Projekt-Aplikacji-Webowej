@@ -39,7 +39,7 @@ require_once 'includes/header.php';
 </section>
 <section class="section">
     <div class="container auth-wrap">
-        <article class="glass-card auth-card reveal">
+        <article class="glass-card auth-card">
             <div class="card-body">
                 <h2>Logowanie</h2>
                 <?php if ($error): ?><div class="alert error"><?php echo esc($error); ?></div><?php endif; ?>

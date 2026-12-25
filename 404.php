@@ -18,7 +18,7 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 <section class="section">
     <div class="container">
-        <article class="glass-card reveal">
+        <article class="glass-card">
             <div class="card-body">
                 <h2>Przydatne linki</h2>
                 <p>Możesz przejść do <a class="text-link" href="cats.php">kotów do adopcji</a>, <a class="text-link" href="blog.php">poradnika</a> lub <a class="text-link" href="shop.php">sklepu</a>.</p>

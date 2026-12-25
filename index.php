@@ -9,14 +9,14 @@ require_once 'includes/header.php';
 ?>
 <section class="hero-section">
     <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
             <span class="eyebrow">Kocie uniwersum</span>
             <h1>Portal o kotach z adopcjami, poradnikiem i sklepem.</h1>
             <div class="hero-actions">
                 <button class="btn btn-primary" onclick="losujKota()">Wylosuj kota</button>
             </div>
         </div>
-            <div class="hero-art reveal" aria-hidden="true">
+            <div class="hero-art" aria-hidden="true">
                 <div>
                 <img id="kot" src="assets/img/cat.svg" alt="Ilustracja kota" width="640" height="640">
             </div>
@@ -35,7 +35,7 @@ require_once 'includes/header.php';
     </div>
     <div class="container card-grid three">
         <?php foreach ($featuredCats as $cat): ?>
-            <article class="glass-card reveal">
+            <article class="glass-card">
                 <?php echo favButton('cat', (int)$cat['id'], $cat['name']); ?>
                 <img class="card-thumb" src="<?php echo esc($cat['image']); ?>" alt="<?php echo esc($cat['name']); ?>" width="600" height="420" loading="lazy">
                 <div class="card-body">
@@ -62,7 +62,7 @@ require_once 'includes/header.php';
     </div>
     <div class="container card-grid three">
         <?php foreach ($latestPosts as $post): ?>
-            <article class="glass-card reveal">
+            <article class="glass-card">
                 <div class="card-body">
                     <span class="tag"><?php echo esc($post['category']); ?></span>
                     <h3><?php echo esc($post['title']); ?></h3>
@@ -83,7 +83,7 @@ require_once 'includes/header.php';
     </div>
     <div class="container testimonial-grid">
         <?php foreach ($testimonials as $item): ?>
-            <article class="testimonial reveal">
+            <article class="testimonial">
                 <p>“<?php echo esc($item['content']); ?>”</p>
                 <div>
                     <strong><?php echo esc($item['author']); ?></strong>

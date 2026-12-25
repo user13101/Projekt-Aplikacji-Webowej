@@ -59,10 +59,10 @@ require_once 'includes/header.php';
 ?>
 <section class="section">
     <div class="container detail-layout">
-        <div class="detail-image reveal">
+        <div class="detail-image">
             <img src="<?php echo esc($cat['image']); ?>" alt="<?php echo esc($cat['name']); ?>" width="900" height="700">
         </div>
-        <div class="detail-copy reveal">
+        <div class="detail-copy">
             <span class="eyebrow">Profil kota</span>
             <h1><?php echo esc($cat['name']); ?></h1>
             <p class="lead"><?php echo esc($cat['description']); ?></p>
@@ -94,7 +94,7 @@ require_once 'includes/header.php';
                 </div>
             </div>
             <div class="adoption-layout">
-                <div class="glass-card reveal">
+                <div class="glass-card">
                     <div class="card-body">
                         <h2>Jak wygląda proces?</h2>
                         <ol class="step-list">
@@ -106,7 +106,7 @@ require_once 'includes/header.php';
                         <img src="assets/img/cat-adopt.svg" alt="Ilustracja kota czekającego na adopcję" width="640" height="480" loading="lazy">
                     </div>
                 </div>
-                <div class="glass-card reveal">
+                <div class="glass-card">
                     <div class="card-body">
                         <h2>Wyślij zgłoszenie</h2>
                         <?php if ($message): ?><div class="alert success"><?php echo esc($message); ?></div><?php endif; ?>
@@ -142,7 +142,7 @@ require_once 'includes/header.php';
                 </div>
             </div>
         <?php else: ?>
-            <div class="glass-card reveal">
+            <div class="glass-card">
                 <div class="card-body">
                     <span class="eyebrow">Adopcja</span>
                     <h2>Kot <?php echo esc($cat['name']); ?> nie jest obecnie dostępny do adopcji</h2>
