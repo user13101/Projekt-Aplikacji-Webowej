@@ -270,6 +270,15 @@ html[data-theme="dark"] .tag.soft { background: rgba(109, 74, 255, 0.2); color: 
 .testimonial { padding: 26px; }
 .testimonial p { font-size: 1.06rem; }
 .page-hero { padding: 54px 0 12px; }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 24px;
+}
+.stat-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+}
+.stat-card strong { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.15; }
+.stat-card span { color: var(--muted); font-size: .9rem; }
 .filter-bar {
   display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px;
 }

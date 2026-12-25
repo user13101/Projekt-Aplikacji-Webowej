@@ -10,6 +10,13 @@ if (!$cat) {
     exit;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    ensureCatViewsColumn($pdo);
+    $stmt = $pdo->prepare('UPDATE cats SET views = views + 1 WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    $cat['views'] = (int)($cat['views'] ?? 0) + 1;
+}
+
 $canAdopt = $cat['status'] === 'Dostępny';
 $message = '';
 $errors = [];
@@ -71,6 +78,7 @@ require_once 'includes/header.php';
                 <article><strong>Wiek: </strong><span><?php echo esc(wiekKota((int)$cat['age'])); ?></span></article>
                 <article><strong>Temperament: </strong><span><?php echo esc($cat['temperament']); ?></span></article>
                 <article><strong>Status: </strong><span><?php echo esc($cat['status']); ?></span></article>
+                <article><strong>Wyświetlenia: </strong><span><?php echo (int)($cat['views'] ?? 0); ?></span></article>
             </div>
             <div class="hero-actions">
                 <?php echo favButton('cat', (int)$cat['id'], $cat['name'], 'fav-btn-hero', true); ?>

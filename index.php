@@ -42,6 +42,7 @@ require_once 'includes/header.php';
                     <div class="tag-row">
                         <span class="tag"><?php echo esc($cat['breed']); ?></span>
                         <span class="tag soft"><?php echo esc(wiekKota((int)$cat['age'])); ?></span>
+                        <span class="tag soft"><?php echo (int)($cat['views'] ?? 0); ?> wyświetleń</span>
                     </div>
                     <h3><?php echo esc($cat['name']); ?></h3>
                     <p><?php echo esc($cat['short_description']); ?></p>

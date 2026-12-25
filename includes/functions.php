@@ -44,6 +44,18 @@ function postString(string $key): string {
     return is_string($value) ? trim($value) : '';
 }
 
+function ensureCatViewsColumn(PDO $pdo): void {
+    static $ensured = false;
+    if ($ensured) {
+        return;
+    }
+    $stmt = $pdo->query("SHOW COLUMNS FROM cats LIKE 'views'");
+    if (!$stmt->fetch()) {
+        $pdo->exec('ALTER TABLE cats ADD COLUMN views INT NOT NULL DEFAULT 0 AFTER featured');
+    }
+    $ensured = true;
+}
+
 function favButton(string $type, int $id, string $name, string $extraClass = '', bool $withLabel = false): string {
     $type = $type === 'product' ? 'product' : 'cat';
     $classes = 'fav-btn' . ($extraClass !== '' ? ' ' . $extraClass : '');
