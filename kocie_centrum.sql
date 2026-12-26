@@ -302,6 +302,10 @@ ALTER TABLE `testimonials`
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
+ALTER TABLE `cart_items`
+  ADD CONSTRAINT `fk_cart_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_cart_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
+
 INSERT INTO `users` (`login`, `email`, `password`, `role`) VALUES
 ('admin', 'admin@kociecentrum.local', '$2y$12$LGK8zPEun.JS0dmH5DycT.//MfGJ8PXo2VEpUaZwLH4fBjwYIAXRG', 'admin');
 COMMIT;

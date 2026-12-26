@@ -61,10 +61,6 @@ function ensureCartTable(PDO $pdo): void {
     if ($ensured) {
         return;
     }
-    if (!empty($_SESSION['cart_table_ready'])) {
-        $ensured = true;
-        return;
-    }
     $stmt = $pdo->query("SHOW TABLES LIKE 'cart_items'");
     if (!$stmt->fetchColumn()) {
         $pdo->exec('CREATE TABLE cart_items (
@@ -76,8 +72,27 @@ function ensureCartTable(PDO $pdo): void {
             PRIMARY KEY (id),
             UNIQUE KEY user_product (user_id, product_id),
             KEY cart_user (user_id),
-            KEY cart_product (product_id)
+            KEY cart_product (product_id),
+            CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+            CONSTRAINT fk_cart_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
+    } else {
+        $foreignKeys = [
+            'fk_cart_user' => ['user_id', 'users'],
+            'fk_cart_product' => ['product_id', 'products'],
+        ];
+        foreach ($foreignKeys as $name => [$column, $refTable]) {
+            $check = $pdo->prepare(
+                'SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = :table
+                 AND COLUMN_NAME = :column AND REFERENCED_TABLE_NAME = :ref'
+            );
+            $check->execute(['table' => 'cart_items', 'column' => $column, 'ref' => $refTable]);
+            if ((int)$check->fetchColumn() === 0) {
+                $pdo->exec("DELETE ci FROM cart_items ci LEFT JOIN `$refTable` r ON r.id = ci.`$column` WHERE r.id IS NULL");
+                $pdo->exec("ALTER TABLE cart_items ADD CONSTRAINT `$name` FOREIGN KEY (`$column`) REFERENCES `$refTable` (`id`) ON DELETE CASCADE");
+            }
+        }
     }
     if (session_status() === PHP_SESSION_ACTIVE) {
         $_SESSION['cart_table_ready'] = true;
