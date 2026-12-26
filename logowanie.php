@@ -13,10 +13,12 @@ $error = '';
 $login = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $login = trim($_POST['login'] ?? '');
-    $password = $_POST['password'] ?? '';
+    $login = postString('login');
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 
-    if ($login === '' || $password === '') {
+    if (!verifyCsrf()) {
+        $error = 'Sesja wygasła lub formularz jest nieprawidłowy. Odśwież stronę i spróbuj ponownie.';
+    } elseif ($login === '' || $password === '') {
         $error = 'Podaj login i hasło.';
     } else {
         $user = fetchOne($pdo, 'SELECT id, login, email, password, role FROM users WHERE login = :login LIMIT 1', ['login' => $login]);
@@ -44,6 +46,7 @@ require_once 'includes/header.php';
                 <h2>Logowanie</h2>
                 <?php if ($error): ?><div class="alert error"><?php echo esc($error); ?></div><?php endif; ?>
                 <form class="styled-form" method="post" action="">
+                    <?php echo csrfField(); ?>
                     <label>Login *
                         <input type="text" name="login" value="<?php echo esc($login); ?>" required maxlength="50" autocomplete="username">
                     </label>

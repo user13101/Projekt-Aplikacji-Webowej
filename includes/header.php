@@ -110,6 +110,7 @@ if ($authUser && isset($pdo)) {
                             <a class="profile-admin" href="admin.php">Panel administratora</a>
                         <?php endif; ?>
                         <form method="post" action="wyloguj.php">
+                            <?php echo csrfField(); ?>
                             <button class="profile-logout" type="submit">Wyloguj się</button>
                         </form>
                     </div>

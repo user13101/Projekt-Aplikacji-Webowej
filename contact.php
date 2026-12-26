@@ -2,26 +2,59 @@
 $pageTitle = 'Kocie Centrum | Kontakt';
 require_once 'config/db.php';
 require_once 'includes/functions.php';
+require_once 'includes/auth.php';
+
 $message = '';
-$error = '';
+$errors = [];
+$form = ['name' => '', 'email' => '', 'topic' => '', 'content' => ''];
+
+if (isset($_GET['wyslano']) && $_GET['wyslano'] === '1') {
+    $message = 'Wiadomość została zapisana w bazie danych.';
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $topic = trim($_POST['topic'] ?? '');
-    $content = trim($_POST['content'] ?? '');
-    if ($name && $email && $content) {
-        $stmt = $pdo->prepare("INSERT INTO contact_messages (name, email, topic, content) VALUES (:name, :email, :topic, :content)");
-        $stmt->execute([
-            'name' => $name,
-            'email' => $email,
-            'topic' => $topic,
-            'content' => $content,
-        ]);
-        $message = 'Wiadomość została zapisana w bazie danych.';
+    $form['name'] = postString('name');
+    $form['email'] = postString('email');
+    $form['topic'] = postString('topic');
+    $form['content'] = postString('content');
+
+    if (!verifyCsrf()) {
+        $errors[] = 'Sesja wygasła lub formularz jest nieprawidłowy. Odśwież stronę i spróbuj ponownie.';
     } else {
-        $error = 'Uzupełnij wymagane pola formularza kontaktowego.';
+        if ($form['name'] === '') {
+            $errors[] = 'Podaj imię.';
+        } elseif (mb_strlen($form['name']) > 120) {
+            $errors[] = 'Imię może mieć maksymalnie 120 znaków.';
+        }
+        if ($form['email'] === '') {
+            $errors[] = 'Podaj adres e-mail.';
+        } elseif (mb_strlen($form['email']) > 150) {
+            $errors[] = 'Adres e-mail może mieć maksymalnie 150 znaków.';
+        } elseif (!filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'Podaj poprawny adres e-mail.';
+        }
+        if (mb_strlen($form['topic']) > 180) {
+            $errors[] = 'Temat może mieć maksymalnie 180 znaków.';
+        }
+        if ($form['content'] === '') {
+            $errors[] = 'Podaj treść wiadomości.';
+        } elseif (mb_strlen($form['content']) > 5000) {
+            $errors[] = 'Wiadomość może mieć maksymalnie 5000 znaków.';
+        }
+        if (!$errors) {
+            $stmt = $pdo->prepare('INSERT INTO contact_messages (name, email, topic, content) VALUES (:name, :email, :topic, :content)');
+            $stmt->execute([
+                'name' => $form['name'],
+                'email' => $form['email'],
+                'topic' => $form['topic'],
+                'content' => $form['content'],
+            ]);
+            header('Location: contact.php?wyslano=1', true, 303);
+            exit;
+        }
     }
 }
+
 require_once 'includes/header.php';
 ?>
 <section class="page-hero compact">
@@ -46,19 +79,24 @@ require_once 'includes/header.php';
             <div class="card-body">
                 <h2>Napisz wiadomość</h2>
                 <?php if ($message): ?><div class="alert success"><?php echo esc($message); ?></div><?php endif; ?>
-                <?php if ($error): ?><div class="alert error"><?php echo esc($error); ?></div><?php endif; ?>
-                <form class="styled-form" method="post" action="">
+                <?php if ($errors): ?>
+                    <div class="alert error">
+                        <?php foreach ($errors as $error): ?><div><?php echo esc($error); ?></div><?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+                <form class="styled-form" method="post" action="contact.php">
+                    <?php echo csrfField(); ?>
                     <label>Imię *
-                        <input type="text" name="name" required>
+                        <input type="text" name="name" value="<?php echo esc($form['name']); ?>" required maxlength="120" autocomplete="name">
                     </label>
                     <label>E-mail *
-                        <input type="email" name="email" required>
+                        <input type="email" name="email" value="<?php echo esc($form['email']); ?>" required maxlength="150" autocomplete="email">
                     </label>
                     <label>Temat
-                        <input type="text" name="topic">
+                        <input type="text" name="topic" value="<?php echo esc($form['topic']); ?>" maxlength="180">
                     </label>
                     <label>Treść wiadomości *
-                        <textarea name="content" rows="6" required></textarea>
+                        <textarea name="content" rows="6" required maxlength="5000"><?php echo esc($form['content']); ?></textarea>
                     </label>
                     <button class="btn btn-primary" type="submit">Wyślij wiadomość</button>
                 </form>
