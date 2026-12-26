@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/functions.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'path' => '/',
@@ -9,6 +11,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+if (isset($GLOBALS['pdo']) && $GLOBALS['pdo'] instanceof PDO) {
+    ensureAdminSchema($GLOBALS['pdo']);
+}
+
 function currentUser(): ?array {
     return $_SESSION['user'] ?? null;
 }
@@ -17,12 +23,17 @@ function isLoggedIn(): bool {
     return !empty($_SESSION['user']['id']);
 }
 
+function isAdmin(): bool {
+    return isLoggedIn() && (currentUser()['role'] ?? 'user') === 'admin';
+}
+
 function loginUser(array $user): void {
     session_regenerate_id(true);
     $_SESSION['user'] = [
         'id' => (int)$user['id'],
         'login' => $user['login'],
         'email' => $user['email'],
+        'role' => $user['role'] ?? 'user',
     ];
 }
 

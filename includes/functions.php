@@ -116,6 +116,41 @@ function favButton(string $type, int $id, string $name, string $extraClass = '',
     return $html . '</button>';
 }
 
+function ensureAdminSchema(PDO $pdo): void {
+    static $ensured = false;
+    if ($ensured) {
+        return;
+    }
+    $columns = [
+        'users' => ['role' => "ALTER TABLE users ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user' AFTER password"],
+        'cats' => ['created_by' => 'ALTER TABLE cats ADD COLUMN created_by INT NULL AFTER id'],
+        'products' => ['created_by' => 'ALTER TABLE products ADD COLUMN created_by INT NULL AFTER id'],
+        'blog_posts' => ['created_by' => 'ALTER TABLE blog_posts ADD COLUMN created_by INT NULL AFTER id'],
+        'testimonials' => ['created_by' => 'ALTER TABLE testimonials ADD COLUMN created_by INT NULL AFTER id'],
+    ];
+    foreach ($columns as $table => $definitions) {
+        foreach ($definitions as $column => $sql) {
+            $exists = $pdo->query("SHOW COLUMNS FROM `$table` LIKE '$column'")->fetch();
+            if (!$exists) {
+                $pdo->exec($sql);
+            }
+        }
+    }
+    $admin = $pdo->query("SELECT id FROM users WHERE role = 'admin' LIMIT 1")->fetch();
+    if (!$admin) {
+        $stmt = $pdo->prepare("SELECT id FROM users WHERE login = 'admin' LIMIT 1");
+        $stmt->execute();
+        $existing = $stmt->fetch();
+        if ($existing) {
+            $pdo->prepare("UPDATE users SET role = 'admin' WHERE id = :id")->execute(['id' => $existing['id']]);
+        } else {
+            $stmt = $pdo->prepare("INSERT INTO users (login, email, password, role) VALUES ('admin', 'admin@kociecentrum.local', :password, 'admin')");
+            $stmt->execute(['password' => password_hash('AdminAdmin', PASSWORD_DEFAULT)]);
+        }
+    }
+    $ensured = true;
+}
+
 function czasTemu(string $data): string {
     $timestamp = strtotime($data);
     if ($timestamp === false) {
