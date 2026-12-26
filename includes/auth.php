@@ -27,6 +27,16 @@ function isAdmin(): bool {
     return isLoggedIn() && (currentUser()['role'] ?? 'user') === 'admin';
 }
 
+function canManageRecord(array $record): bool {
+    if (!isLoggedIn()) {
+        return false;
+    }
+    if (isAdmin()) {
+        return true;
+    }
+    return isset($record['created_by']) && (int)$record['created_by'] === (int)currentUser()['id'];
+}
+
 function loginUser(array $user): void {
     session_regenerate_id(true);
     $_SESSION['user'] = [

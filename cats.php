@@ -35,6 +35,11 @@ require_once 'includes/header.php';
 </section>
 <section class="section">
     <div id="react-cats-root">
+    <?php if (($_GET['usunieto'] ?? '') === '1'): ?>
+        <div class="container">
+            <div class="alert success">Kot został usunięty.</div>
+        </div>
+    <?php endif; ?>
     <div class="container stats-grid">
         <div class="stat-card">
             <strong><?php echo count($cats); ?></strong>

@@ -11,6 +11,7 @@ const products = [
     price: 149.99,
     image: 'assets/img/legowisko.jpg',
     featured: true,
+    created_by: 1,
   },
   {
     id: 3,
@@ -20,6 +21,7 @@ const products = [
     price: 39.9,
     image: 'assets/img/wedka.jpg',
     featured: false,
+    created_by: 2,
   },
 ];
 
@@ -60,6 +62,8 @@ describe('ShopGrid', () => {
     expect(await screen.findByRole('heading', { name: 'Legowisko Chmurka' })).toBeInTheDocument();
     expect(screen.getByText('149,99 zł')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Dodaj do koszyka' })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: 'Edytuj' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Usuń' })).toHaveLength(1);
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Dodaj do koszyka' })[0]);
 

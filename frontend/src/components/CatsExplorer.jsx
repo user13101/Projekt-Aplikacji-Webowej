@@ -1,20 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
-import { apiFetch, formatAge } from '../api.js';
+import { apiFetch, formatAge, getSession } from '../api.js';
 import FavoriteButton from './FavoriteButton.jsx';
 
 export default function CatsExplorer() {
   const [cats, setCats] = useState([]);
+  const [session, setSession] = useState({ user: null, csrfToken: '' });
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice] = useState(() => (
+    new URLSearchParams(window.location.search).get('usunieto') === '1' ? 'Kot został usunięty.' : ''
+  ));
 
   useEffect(() => {
     let active = true;
-    apiFetch('/cats')
-      .then(data => {
+    Promise.all([
+      apiFetch('/cats'),
+      getSession().catch(() => ({ user: null, csrfToken: '' })),
+    ])
+      .then(([data, sessionData]) => {
         if (!active) return;
         setCats(Array.isArray(data.cats) ? data.cats : []);
+        setSession(sessionData);
         setLoading(false);
       })
       .catch(err => {
@@ -58,6 +66,10 @@ export default function CatsExplorer() {
     });
   }, [cats, query, status]);
 
+  const canManage = cat => Boolean(session.user) && (
+    session.user.role === 'admin' || Number(cat.created_by) === Number(session.user.id)
+  );
+
   if (loading) {
     return (
       <div className="container">
@@ -76,6 +88,11 @@ export default function CatsExplorer() {
 
   return (
     <>
+      {notice && (
+        <div className="container">
+          <div className="alert success">{notice}</div>
+        </div>
+      )}
       <div className="container stats-grid">
         <div className="stat-card">
           <strong>{stats.total}</strong>
@@ -130,6 +147,22 @@ export default function CatsExplorer() {
               <a className="btn btn-primary" href={`cat.php?id=${cat.id}`}>
                 {cat.status === 'Dostępny' ? 'Poznaj i adoptuj' : 'Zobacz profil'}
               </a>
+              {canManage(cat) && (
+                <div className="card-actions">
+                  <a className="btn btn-ghost" href={`dodaj_kota.php?id=${cat.id}`}>Edytuj</a>
+                  <form
+                    method="post"
+                    action="usun_kota.php"
+                    onSubmit={event => {
+                      if (!window.confirm('Czy na pewno usunąć?')) event.preventDefault();
+                    }}
+                  >
+                    <input type="hidden" name="csrf_token" value={session.csrfToken} />
+                    <input type="hidden" name="id" value={cat.id} />
+                    <button className="btn btn-danger" type="submit">Usuń</button>
+                  </form>
+                </div>
+              )}
             </div>
           </article>
         ))}

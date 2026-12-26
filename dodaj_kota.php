@@ -11,6 +11,8 @@ if (!isLoggedIn()) {
 
 $statuses = ['Dostępny', 'W trakcie adopcji', 'Zarezerwowany'];
 $errors = [];
+$editId = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
+$existing = null;
 $form = [
     'name' => '',
     'breed' => '',
@@ -22,6 +24,26 @@ $form = [
     'image' => 'assets/img/cat.svg',
     'featured' => '0',
 ];
+
+if ($editId > 0) {
+    $existing = fetchOne($pdo, 'SELECT * FROM cats WHERE id = :id', ['id' => $editId]);
+    if (!$existing || !canManageRecord($existing)) {
+        header('Location: cats.php');
+        exit;
+    }
+    $pageTitle = 'Kocie Centrum | Edytuj kota';
+    $form = [
+        'name' => $existing['name'],
+        'breed' => $existing['breed'],
+        'age' => $existing['age'],
+        'temperament' => $existing['temperament'],
+        'status' => $existing['status'],
+        'short_description' => $existing['short_description'],
+        'description' => $existing['description'],
+        'image' => $existing['image'],
+        'featured' => (string)$existing['featured'],
+    ];
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $form['name'] = postString('name');
@@ -86,6 +108,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!$errors) {
             try {
+                if ($editId > 0) {
+                    $stmt = $pdo->prepare(
+                        'UPDATE cats SET name = :name, breed = :breed, age = :age, temperament = :temperament, status = :status,
+                         short_description = :short_description, description = :description, image = :image, featured = :featured
+                         WHERE id = :id'
+                    );
+                    $stmt->execute([
+                        'name' => $form['name'],
+                        'breed' => $form['breed'],
+                        'age' => $age,
+                        'temperament' => $form['temperament'],
+                        'status' => $form['status'],
+                        'short_description' => $form['short_description'],
+                        'description' => $form['description'],
+                        'image' => $form['image'],
+                        'featured' => $form['featured'] === '1' ? 1 : 0,
+                        'id' => $editId,
+                    ]);
+                    header('Location: cat.php?id=' . $editId, true, 303);
+                    exit;
+                }
                 $stmt = $pdo->prepare(
                     'INSERT INTO cats (name, breed, age, temperament, status, short_description, description, image, featured, created_by)
                      VALUES (:name, :breed, :age, :temperament, :status, :short_description, :description, :image, :featured, :created_by)'
@@ -106,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: cat.php?id=' . $newId, true, 303);
                 exit;
             } catch (PDOException $e) {
-                $errors[] = 'Nie udało się dodać kota. Spróbuj ponownie później.';
+                $errors[] = $editId > 0 ? 'Nie udało się zapisać kota. Spróbuj ponownie później.' : 'Nie udało się dodać kota. Spróbuj ponownie później.';
             }
         }
     }
@@ -117,22 +160,23 @@ require_once 'includes/header.php';
 <section class="page-hero compact">
     <div class="container">
         <span class="eyebrow">Koty</span>
-        <h1>Dodaj kota do bazy</h1>
-        <p>Uzupełnij profil nowego kota. Po zapisaniu pojawi się na liście i otrzyma własną stronę profilu.</p>
+        <h1><?php echo $editId > 0 ? 'Edytuj kota' : 'Dodaj kota do bazy'; ?></h1>
+        <p><?php echo $editId > 0 ? 'Zmień dane kota i zapisz zmiany.' : 'Uzupełnij profil nowego kota. Po zapisaniu pojawi się na liście i otrzyma własną stronę profilu.'; ?></p>
     </div>
 </section>
 <section class="section">
     <div class="container auth-wrap">
         <article class="glass-card form-card">
             <div class="card-body">
-                <h2>Nowy kot</h2>
+                <h2><?php echo $editId > 0 ? 'Edytuj kota' : 'Nowy kot'; ?></h2>
                 <?php if ($errors): ?>
                     <div class="alert error">
                         <?php foreach ($errors as $error): ?><div><?php echo esc($error); ?></div><?php endforeach; ?>
                     </div>
                 <?php endif; ?>
-                <form class="styled-form" method="post" action="dodaj_kota.php">
+                <form class="styled-form" method="post" action="dodaj_kota.php<?php echo $editId > 0 ? '?id=' . $editId : ''; ?>">
                     <?php echo csrfField(); ?>
+                    <?php if ($editId > 0): ?><input type="hidden" name="id" value="<?php echo $editId; ?>"><?php endif; ?>
                     <div class="form-grid">
                         <label>Imię *
                             <input type="text" name="name" value="<?php echo esc($form['name']); ?>" required maxlength="100" autocomplete="off">
@@ -169,8 +213,8 @@ require_once 'includes/header.php';
                         </label>
                     </div>
                     <div class="hero-actions">
-                        <button class="btn btn-primary" type="submit">Dodaj kota</button>
-                        <a class="btn btn-ghost" href="cats.php">Wróć do listy</a>
+                        <button class="btn btn-primary" type="submit"><?php echo $editId > 0 ? 'Zapisz zmiany' : 'Dodaj kota'; ?></button>
+                        <a class="btn btn-ghost" href="<?php echo $editId > 0 ? 'cat.php?id=' . $editId : 'cats.php'; ?>"><?php echo $editId > 0 ? 'Anuluj' : 'Wróć do listy'; ?></a>
                     </div>
                 </form>
             </div>

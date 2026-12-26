@@ -24,6 +24,8 @@ LOGIN="smoke_$(date +%s)_$$"
 EMAIL="${LOGIN}@example.com"
 PASSWORD="TestHaslo123!"
 USER_ID=""
+CAT_ID=""
+PRODUCT_ID=""
 
 db_val() {
     SMOKE_SQL="$1" SMOKE_PARAMS="${2:-[]}" "$PHP_BIN" -r '
@@ -43,6 +45,12 @@ db_do() {
 }
 
 cleanup() {
+    if [ -n "$CAT_ID" ]; then
+        db_do "DELETE FROM cats WHERE id = ?" "[\"$CAT_ID\"]" >/dev/null 2>&1 || true
+    fi
+    if [ -n "$PRODUCT_ID" ]; then
+        db_do "DELETE FROM products WHERE id = ?" "[\"$PRODUCT_ID\"]" >/dev/null 2>&1 || true
+    fi
     if [ -n "$USER_ID" ]; then
         db_do "DELETE FROM cart_items WHERE user_id = ?" "[\"$USER_ID\"]" >/dev/null 2>&1 || true
         db_do "DELETE FROM users WHERE id = ?" "[\"$USER_ID\"]" >/dev/null 2>&1 || true
@@ -197,6 +205,60 @@ curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/koszyk.php" \
 curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/koszyk.php"
 grep -q 'Koszyk jest pusty' "$OUT" || fail "brak widoku pustego koszyka"
 ok "zmiana ilości, usuwanie i czyszczenie koszyka działają"
+
+CAT_NAME="Kot UI $LOGIN"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/dodaj_kota.php"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF na stronie dodawania kota"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/dodaj_kota.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "name=$CAT_NAME" --data-urlencode "breed=Testowa" \
+    --data-urlencode "age=2" --data-urlencode "temperament=Spokojny" --data-urlencode "status=Dostępny" \
+    --data-urlencode "short_description=Krotki opis" --data-urlencode "description=Pelny opis testowy" \
+    --data-urlencode "image=assets/img/cat.svg")
+[ "$code" = "303" ] || fail "dodawanie kota przez UI zwróciło $code zamiast 303"
+CAT_ID=$(db_val "SELECT id FROM cats WHERE name = ?" "[\"$CAT_NAME\"]")
+[ -n "$CAT_ID" ] || fail "nie dodano kota przez UI"
+[ "$(db_val "SELECT created_by FROM cats WHERE id = ?" "[\"$CAT_ID\"]")" = "$USER_ID" ] || fail "kot nie ma created_by użytkownika"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/dodaj_kota.php?id=$CAT_ID"
+TOKEN=$(extract_token)
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/dodaj_kota.php?id=$CAT_ID" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "id=$CAT_ID" --data-urlencode "name=$CAT_NAME Edytowany" \
+    --data-urlencode "breed=Testowa" --data-urlencode "age=3" --data-urlencode "temperament=Spokojny" \
+    --data-urlencode "status=Zarezerwowany" --data-urlencode "short_description=Krotki opis" \
+    --data-urlencode "description=Pelny opis testowy" --data-urlencode "image=assets/img/cat.svg")
+[ "$code" = "303" ] || fail "edycja kota przez UI zwróciła $code zamiast 303"
+[ "$(db_val "SELECT name FROM cats WHERE id = ?" "[\"$CAT_ID\"]")" = "$CAT_NAME Edytowany" ] || fail "edycja kota nie zapisała zmian"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/usun_kota.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "id=$CAT_ID")
+[ "$code" = "303" ] || fail "usuwanie kota przez UI zwróciło $code zamiast 303"
+[ "$(db_val "SELECT COUNT(*) FROM cats WHERE id = ?" "[\"$CAT_ID\"]")" = "0" ] || fail "kot nie został usunięty przez UI"
+CAT_ID=""
+
+PRODUCT_NAME="Produkt UI $LOGIN"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/dodaj_produkt.php"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF na stronie dodawania produktu"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/dodaj_produkt.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "name=$PRODUCT_NAME" --data-urlencode "category=Test" \
+    --data-urlencode "description=Opis testowy" --data-urlencode "price=49,99" --data-urlencode "image=assets/img/koc.jpg")
+[ "$code" = "303" ] || fail "dodawanie produktu przez UI zwróciło $code zamiast 303"
+PRODUCT_ID=$(db_val "SELECT id FROM products WHERE name = ?" "[\"$PRODUCT_NAME\"]")
+[ -n "$PRODUCT_ID" ] || fail "nie dodano produktu przez UI"
+[ "$(db_val "SELECT created_by FROM products WHERE id = ?" "[\"$PRODUCT_ID\"]")" = "$USER_ID" ] || fail "produkt nie ma created_by użytkownika"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/dodaj_produkt.php?id=$PRODUCT_ID"
+TOKEN=$(extract_token)
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/dodaj_produkt.php?id=$PRODUCT_ID" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "id=$PRODUCT_ID" --data-urlencode "name=$PRODUCT_NAME Edytowany" \
+    --data-urlencode "category=Test" --data-urlencode "description=Opis testowy" --data-urlencode "price=59,50" \
+    --data-urlencode "image=assets/img/koc.jpg")
+[ "$code" = "303" ] || fail "edycja produktu przez UI zwróciła $code zamiast 303"
+[ "$(db_val "SELECT name FROM products WHERE id = ?" "[\"$PRODUCT_ID\"]")" = "$PRODUCT_NAME Edytowany" ] || fail "edycja produktu nie zapisała zmian"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/usun_produkt.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "id=$PRODUCT_ID")
+[ "$code" = "303" ] || fail "usuwanie produktu przez UI zwróciło $code zamiast 303"
+[ "$(db_val "SELECT COUNT(*) FROM products WHERE id = ?" "[\"$PRODUCT_ID\"]")" = "0" ] || fail "produkt nie został usunięty przez UI"
+PRODUCT_ID=""
+ok "zwykły użytkownik dodaje, edytuje i usuwa własne koty i produkty"
 
 code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php")
 [ "$code" = "403" ] || fail "zwykły użytkownik powinien otrzymać 403 w panelu admina (otrzymano $code)"

@@ -100,6 +100,14 @@ require_once 'includes/header.php';
                 <?php if ($canAdopt): ?>
                     <a class="btn btn-primary" href="#adopcja">Wypełnij formularz adopcyjny</a>
                 <?php endif; ?>
+                <?php if (canManageRecord($cat)): ?>
+                    <a class="btn btn-ghost" href="dodaj_kota.php?id=<?php echo (int)$cat['id']; ?>">Edytuj kota</a>
+                    <form method="post" action="usun_kota.php" onsubmit="return confirm('Czy na pewno usunąć?');">
+                        <?php echo csrfField(); ?>
+                        <input type="hidden" name="id" value="<?php echo (int)$cat['id']; ?>">
+                        <button class="btn btn-danger" type="submit">Usuń kota</button>
+                    </form>
+                <?php endif; ?>
                 <a class="btn btn-ghost" href="cats.php">Wróć do listy</a>
             </div>
         </div>
