@@ -1,5 +1,6 @@
 <?php
 $pageTitle = 'Kocie Centrum | Baza kotów';
+$reactPage = true;
 require_once 'config/db.php';
 require_once 'includes/functions.php';
 $cats = fetchAll($pdo, "SELECT * FROM cats ORDER BY name ASC");
@@ -33,6 +34,7 @@ require_once 'includes/header.php';
     </div>
 </section>
 <section class="section">
+    <div id="react-cats-root">
     <div class="container stats-grid">
         <div class="stat-card">
             <strong><?php echo count($cats); ?></strong>
@@ -81,6 +83,7 @@ require_once 'includes/header.php';
                 </div>
             </article>
         <?php endforeach; ?>
+    </div>
     </div>
 </section>
 <?php require_once 'includes/footer.php'; ?>

@@ -211,6 +211,9 @@ document.addEventListener('DOMContentLoaded', () => {
   statusFilter?.addEventListener('change', filterCats);
 
   refreshFavoriteUI();
+  window.addEventListener('kocie:favorites-changed', event => {
+    refreshFavoriteUI(event.detail || readFavorites());
+  });
   document.addEventListener('click', event => {
     const button = event.target.closest?.('[data-favorite]');
     if (!button) return;
@@ -218,12 +221,14 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleFavorite(data, button.dataset.favType, button.dataset.favId);
     writeFavorites(data);
     refreshFavoriteUI(data);
+    window.dispatchEvent(new CustomEvent('kocie:favorites-changed', { detail: data }));
   });
   window.addEventListener('storage', event => {
     if (event.key === FAVORITES_KEY) refreshFavoriteUI();
   });
 
   document.addEventListener('submit', event => {
+    if (event.target.closest('#react-cats-root, #react-shop-root, #react-cart-root')) return;
     const addForm = event.target.closest('.cart-add-form');
     if (addForm) {
       event.preventDefault();

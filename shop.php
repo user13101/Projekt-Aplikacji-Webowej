@@ -1,5 +1,6 @@
 <?php
 $pageTitle = 'Kocie Centrum | Sklep';
+$reactPage = true;
 require_once 'config/db.php';
 require_once 'includes/functions.php';
 $products = fetchAll($pdo, "SELECT * FROM products ORDER BY featured DESC, price ASC");
@@ -18,6 +19,7 @@ require_once 'includes/header.php';
     </div>
 </section>
 <section class="section">
+    <div id="react-shop-root">
     <?php if (($_GET['dodano'] ?? '') === '1'): ?>
         <div class="container">
             <div class="alert success">Produkt został dodany do sklepu.</div>
@@ -47,6 +49,7 @@ require_once 'includes/header.php';
                 </div>
             </article>
         <?php endforeach; ?>
+    </div>
     </div>
 </section>
 <?php require_once 'includes/footer.php'; ?>
