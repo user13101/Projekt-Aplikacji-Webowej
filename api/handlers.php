@@ -66,6 +66,7 @@ function handleAuthRegister(PDO $pdo): void {
         'id' => (int)$pdo->lastInsertId(),
         'login' => $login,
         'email' => $email,
+        'role' => 'user',
     ];
     loginUser($user);
     apiRespond(201, [
@@ -92,7 +93,7 @@ function handleAuthLogin(PDO $pdo): void {
         apiError('Podaj login i hasło.', 422, $errors);
     }
 
-    $user = fetchOne($pdo, 'SELECT id, login, email, password FROM users WHERE login = :login LIMIT 1', ['login' => $login]);
+    $user = fetchOne($pdo, 'SELECT id, login, email, password, role FROM users WHERE login = :login LIMIT 1', ['login' => $login]);
     if (!$user || !password_verify($password, $user['password'])) {
         apiError('Nieprawidłowy login lub hasło.', 401);
     }
@@ -216,17 +217,18 @@ function handleCatsCollection(PDO $pdo): void {
         apiRespond(200, ['cats' => $cats, 'count' => count($cats)]);
     }
 
-    apiRequireAuth();
+    $user = apiRequireAuth();
     apiRequireCsrf();
     $validated = validateCatPayload(apiBody());
     if ($validated['errors'] !== []) {
         apiError('Popraw dane kota.', 422, $validated['errors']);
     }
     $data = $validated['data'];
+    $data['created_by'] = (int)$user['id'];
     try {
         $stmt = $pdo->prepare(
-            'INSERT INTO cats (name, breed, age, temperament, status, short_description, description, image, featured)
-             VALUES (:name, :breed, :age, :temperament, :status, :short_description, :description, :image, :featured)'
+            'INSERT INTO cats (name, breed, age, temperament, status, short_description, description, image, featured, created_by)
+             VALUES (:name, :breed, :age, :temperament, :status, :short_description, :description, :image, :featured, :created_by)'
         );
         $stmt->execute($data);
     } catch (PDOException $e) {
@@ -239,9 +241,10 @@ function handleCatsCollection(PDO $pdo): void {
 
 function handleCatItem(PDO $pdo, int $id): void {
     $method = apiRequireMethod('GET', 'PUT', 'PATCH', 'DELETE');
+    $user = null;
     $body = null;
     if ($method !== 'GET') {
-        apiRequireAuth();
+        $user = apiRequireAuth();
         $body = apiBody();
         apiRequireCsrf($body);
     }
@@ -252,6 +255,9 @@ function handleCatItem(PDO $pdo, int $id): void {
     }
     if ($method === 'GET') {
         apiRespond(200, ['cat' => apiCatPayload($cat)]);
+    }
+    if (!apiCanManage($user, $cat)) {
+        apiError('Brak uprawnień do zarządzania tym kotem.', 403);
     }
     if ($method === 'DELETE') {
         $stmt = $pdo->prepare('DELETE FROM cats WHERE id = :id');
@@ -370,18 +376,20 @@ function handleProductsCollection(PDO $pdo): void {
         apiRespond(200, ['products' => $products, 'count' => count($products)]);
     }
 
-    apiRequireAuth();
+    $user = apiRequireAuth();
     apiRequireCsrf();
     $validated = validateProductPayload(apiBody());
     if ($validated['errors'] !== []) {
         apiError('Popraw dane produktu.', 422, $validated['errors']);
     }
+    $data = $validated['data'];
+    $data['created_by'] = (int)$user['id'];
     try {
         $stmt = $pdo->prepare(
-            'INSERT INTO products (name, category, description, price, image, featured)
-             VALUES (:name, :category, :description, :price, :image, :featured)'
+            'INSERT INTO products (name, category, description, price, image, featured, created_by)
+             VALUES (:name, :category, :description, :price, :image, :featured, :created_by)'
         );
-        $stmt->execute($validated['data']);
+        $stmt->execute($data);
     } catch (PDOException $e) {
         error_log('API product create error: ' . $e->getMessage());
         apiError('Nie udało się dodać produktu.', 500);
@@ -392,9 +400,10 @@ function handleProductsCollection(PDO $pdo): void {
 
 function handleProductItem(PDO $pdo, int $id): void {
     $method = apiRequireMethod('GET', 'PUT', 'PATCH', 'DELETE');
+    $user = null;
     $body = null;
     if ($method !== 'GET') {
-        apiRequireAuth();
+        $user = apiRequireAuth();
         $body = apiBody();
         apiRequireCsrf($body);
     }
@@ -405,6 +414,9 @@ function handleProductItem(PDO $pdo, int $id): void {
     }
     if ($method === 'GET') {
         apiRespond(200, ['product' => apiProductPayload($product)]);
+    }
+    if (!apiCanManage($user, $product)) {
+        apiError('Brak uprawnień do zarządzania tym produktem.', 403);
     }
     if ($method === 'DELETE') {
         $stmt = $pdo->prepare('DELETE FROM products WHERE id = :id');

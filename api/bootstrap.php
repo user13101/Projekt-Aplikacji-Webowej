@@ -125,11 +125,27 @@ function apiRequireAuth(): array {
     return currentUser();
 }
 
+function apiRequireAdmin(): array {
+    $user = apiRequireAuth();
+    if (($user['role'] ?? 'user') !== 'admin') {
+        apiError('Wymagane uprawnienia administratora.', 403);
+    }
+    return $user;
+}
+
+function apiCanManage(array $user, array $record): bool {
+    if (($user['role'] ?? 'user') === 'admin') {
+        return true;
+    }
+    return isset($record['created_by']) && (int)$record['created_by'] === (int)$user['id'];
+}
+
 function apiUserPayload(array $user): array {
     return [
         'id' => (int)$user['id'],
         'login' => $user['login'],
         'email' => $user['email'],
+        'role' => $user['role'] ?? 'user',
     ];
 }
 
@@ -146,6 +162,7 @@ function apiCatPayload(array $cat): array {
         'image' => $cat['image'],
         'featured' => (bool)$cat['featured'],
         'views' => (int)($cat['views'] ?? 0),
+        'created_by' => isset($cat['created_by']) ? (int)$cat['created_by'] : null,
     ];
 }
 
@@ -158,6 +175,7 @@ function apiProductPayload(array $product): array {
         'price' => round((float)$product['price'], 2),
         'image' => $product['image'],
         'featured' => (bool)$product['featured'],
+        'created_by' => isset($product['created_by']) ? (int)$product['created_by'] : null,
     ];
 }
 

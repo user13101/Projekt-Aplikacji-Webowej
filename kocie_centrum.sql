@@ -46,6 +46,7 @@ CREATE TABLE `adoption_requests` (
 
 CREATE TABLE `blog_posts` (
   `id` int(11) NOT NULL,
+  `created_by` int(11) DEFAULT NULL,
   `title` varchar(180) NOT NULL,
   `category` varchar(100) NOT NULL,
   `excerpt` varchar(255) NOT NULL,
@@ -85,6 +86,7 @@ CREATE TABLE `cart_items` (
 
 CREATE TABLE `cats` (
   `id` int(11) NOT NULL,
+  `created_by` int(11) DEFAULT NULL,
   `name` varchar(100) NOT NULL,
   `breed` varchar(100) NOT NULL,
   `age` int(11) NOT NULL,
@@ -132,6 +134,7 @@ CREATE TABLE `contact_messages` (
 
 CREATE TABLE `products` (
   `id` int(11) NOT NULL,
+  `created_by` int(11) DEFAULT NULL,
   `name` varchar(160) NOT NULL,
   `category` varchar(100) NOT NULL,
   `description` varchar(255) NOT NULL,
@@ -160,6 +163,7 @@ INSERT INTO `products` (`id`, `name`, `category`, `description`, `price`, `image
 
 CREATE TABLE `testimonials` (
   `id` int(11) NOT NULL,
+  `created_by` int(11) DEFAULT NULL,
   `author` varchar(120) NOT NULL,
   `role` varchar(120) NOT NULL,
   `content` text NOT NULL
@@ -186,6 +190,7 @@ CREATE TABLE `users` (
   `login` varchar(50) NOT NULL,
   `email` varchar(150) NOT NULL,
   `password` varchar(255) NOT NULL,
+  `role` varchar(20) NOT NULL DEFAULT 'user',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -296,6 +301,9 @@ ALTER TABLE `testimonials`
 --
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+INSERT INTO `users` (`login`, `email`, `password`, `role`) VALUES
+('admin', 'admin@kociecentrum.local', '$2y$12$LGK8zPEun.JS0dmH5DycT.//MfGJ8PXo2VEpUaZwLH4fBjwYIAXRG', 'admin');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

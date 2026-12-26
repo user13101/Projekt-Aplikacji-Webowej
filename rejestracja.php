@@ -56,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'id' => (int)$pdo->lastInsertId(),
                 'login' => $login,
                 'email' => $email,
+                'role' => 'user',
             ]);
             header('Location: index.php', true, 303);
             exit;

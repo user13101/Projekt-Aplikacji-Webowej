@@ -202,7 +202,12 @@ assert_status "błędne logowanie przez API zwraca 401" 401 POST /api/auth/login
 GOOD_LOGIN="$(printf '{"login":"%s","password":"%s"}' "$LOGIN" "$PASSWORD")"
 assert_status "poprawne logowanie przez API" 200 POST /api/auth/login "$GOOD_LOGIN" "$TOKEN"
 json_check "logowanie zwraca użytkownika" '$d["user"]["login"] !== ""'
+json_check "logowanie zwraca rolę użytkownika" '$d["user"]["role"] === "user"'
 fetch_csrf
+
+assert_status "zwykły użytkownik nie może edytować cudzego kota" 403 PATCH /api/cats/1 '{"status":"Zarezerwowany"}' "$TOKEN"
+assert_status "zwykły użytkownik nie może usunąć cudzego kota" 403 DELETE /api/cats/1 "" "$TOKEN"
+assert_status "zwykły użytkownik nie może usunąć cudzego produktu" 403 DELETE /api/products/1 "" "$TOKEN"
 
 assert_status "walidacja tworzenia kota" 422 POST /api/cats '{"name":"","age":99}' "$TOKEN"
 json_check "walidacja kota zwraca błędy pól" 'isset($d["errors"]["name"], $d["errors"]["age"])'
@@ -274,5 +279,19 @@ assert_status "wyczyszczenie koszyka przez API" 200 DELETE /api/cart "" "$TOKEN"
 json_check "koszyk jest pusty po wyczyszczeniu" '$d["cart"]["total_quantity"] === 0 && count($d["cart"]["items"]) === 0'
 [[ "$(db_val "SELECT COUNT(*) FROM cart_items WHERE user_id = ?" "[\"$USER_ID\"]")" = "0" ]] || fail "koszyk nie został wyczyszczony w bazie"
 assert_status "usunięcie nieistniejącej pozycji koszyka zwraca 404" 404 DELETE /api/cart/items/2 "" "$TOKEN"
+
+assert_status "dodanie kota przez zwykłego użytkownika do testu administratora" 201 POST /api/cats "$CAT_DATA" "$TOKEN"
+CAT_ID="$(json_value '$d["cat"]["id"] ?? ""')"
+[ -n "$CAT_ID" ] || fail "API nie zwróciło ID kota do testu administratora"
+assert_status "wylogowanie zwykłego użytkownika" 200 POST /api/auth/logout "" "$TOKEN"
+fetch_csrf
+ADMIN_LOGIN_DATA='{"login":"admin","password":"AdminAdmin"}'
+assert_status "logowanie administratora przez API" 200 POST /api/auth/login "$ADMIN_LOGIN_DATA" "$TOKEN"
+json_check "administrator ma rolę admin" '$d["user"]["role"] === "admin"'
+fetch_csrf
+assert_status "administrator może edytować kota innego użytkownika" 200 PATCH "/api/cats/$CAT_ID" '{"status":"Zarezerwowany"}' "$TOKEN"
+assert_status "administrator może usunąć kota innego użytkownika" 200 DELETE "/api/cats/$CAT_ID" "" "$TOKEN"
+CAT_ID=""
+assert_status "wylogowanie administratora" 200 POST /api/auth/logout "" "$TOKEN"
 
 echo "Wszystkie testy API zakończone sukcesem."
