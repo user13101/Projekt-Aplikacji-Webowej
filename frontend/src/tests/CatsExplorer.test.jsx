@@ -14,6 +14,7 @@ const cats = [
     image: 'assets/img/brytyjski.jpg',
     featured: true,
     views: 5,
+    created_by: 1,
   },
   {
     id: 2,
@@ -26,6 +27,7 @@ const cats = [
     image: 'assets/img/maine-coon.jpg',
     featured: true,
     views: 3,
+    created_by: 2,
   },
 ];
 
@@ -34,6 +36,9 @@ beforeEach(() => {
   global.fetch = vi.fn(async url => {
     if (String(url).endsWith('api/cats')) {
       return { ok: true, json: async () => ({ cats, count: cats.length }) };
+    }
+    if (String(url).endsWith('api/auth/me')) {
+      return { ok: true, json: async () => ({ user: { id: 1, login: 'Test', role: 'user' }, csrf_token: 'csrf-1' }) };
     }
     throw new Error(`Nieoczekiwane żądanie: ${url}`);
   });
@@ -49,6 +54,8 @@ describe('CatsExplorer', () => {
     expect(screen.getByText('dostępnych do adopcji').parentElement).toHaveTextContent('1');
     expect(screen.getByText('łącznych wyświetleń profili').parentElement).toHaveTextContent('8');
     expect(screen.getByText('najczęściej oglądany kot').parentElement).toHaveTextContent('Luna');
+    expect(screen.getAllByRole('link', { name: 'Edytuj' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Usuń' })).toHaveLength(1);
 
     const search = screen.getByLabelText('Wyszukaj kota');
     fireEvent.change(search, { target: { value: 'milo' } });

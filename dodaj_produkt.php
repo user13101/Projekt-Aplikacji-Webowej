@@ -10,6 +10,8 @@ if (!isLoggedIn()) {
 }
 
 $errors = [];
+$editId = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
+$existing = null;
 $form = [
     'name' => '',
     'category' => '',
@@ -18,6 +20,23 @@ $form = [
     'image' => 'assets/img/koc.jpg',
     'featured' => '0',
 ];
+
+if ($editId > 0) {
+    $existing = fetchOne($pdo, 'SELECT * FROM products WHERE id = :id', ['id' => $editId]);
+    if (!$existing || !canManageRecord($existing)) {
+        header('Location: shop.php');
+        exit;
+    }
+    $pageTitle = 'Kocie Centrum | Edytuj produkt';
+    $form = [
+        'name' => $existing['name'],
+        'category' => $existing['category'],
+        'description' => $existing['description'],
+        'price' => $existing['price'],
+        'image' => $existing['image'],
+        'featured' => (string)$existing['featured'],
+    ];
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $form['name'] = postString('name');
@@ -64,6 +83,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!$errors) {
             try {
+                if ($editId > 0) {
+                    $stmt = $pdo->prepare(
+                        'UPDATE products SET name = :name, category = :category, description = :description,
+                         price = :price, image = :image, featured = :featured WHERE id = :id'
+                    );
+                    $stmt->execute([
+                        'name' => $form['name'],
+                        'category' => $form['category'],
+                        'description' => $form['description'],
+                        'price' => $price,
+                        'image' => $form['image'],
+                        'featured' => $form['featured'] === '1' ? 1 : 0,
+                        'id' => $editId,
+                    ]);
+                    header('Location: shop.php?zapisano=1', true, 303);
+                    exit;
+                }
                 $stmt = $pdo->prepare(
                     'INSERT INTO products (name, category, description, price, image, featured, created_by)
                      VALUES (:name, :category, :description, :price, :image, :featured, :created_by)'
@@ -80,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: shop.php?dodano=1', true, 303);
                 exit;
             } catch (PDOException $e) {
-                $errors[] = 'Nie udało się dodać produktu. Spróbuj ponownie później.';
+                $errors[] = $editId > 0 ? 'Nie udało się zapisać produktu. Spróbuj ponownie później.' : 'Nie udało się dodać produktu. Spróbuj ponownie później.';
             }
         }
     }
@@ -91,22 +127,23 @@ require_once 'includes/header.php';
 <section class="page-hero compact">
     <div class="container">
         <span class="eyebrow">Sklep</span>
-        <h1>Dodaj produkt do sklepu</h1>
-        <p>Wpisz dane nowego akcesorium. Po zapisaniu produkt od razu pojawi się w ofercie sklepu.</p>
+        <h1><?php echo $editId > 0 ? 'Edytuj produkt' : 'Dodaj produkt do sklepu'; ?></h1>
+        <p><?php echo $editId > 0 ? 'Zmień dane produktu i zapisz zmiany.' : 'Wpisz dane nowego akcesorium. Po zapisaniu produkt od razu pojawi się w ofercie sklepu.'; ?></p>
     </div>
 </section>
 <section class="section">
     <div class="container auth-wrap">
         <article class="glass-card form-card">
             <div class="card-body">
-                <h2>Nowy produkt</h2>
+                <h2><?php echo $editId > 0 ? 'Edytuj produkt' : 'Nowy produkt'; ?></h2>
                 <?php if ($errors): ?>
                     <div class="alert error">
                         <?php foreach ($errors as $error): ?><div><?php echo esc($error); ?></div><?php endforeach; ?>
                     </div>
                 <?php endif; ?>
-                <form class="styled-form" method="post" action="dodaj_produkt.php">
+                <form class="styled-form" method="post" action="dodaj_produkt.php<?php echo $editId > 0 ? '?id=' . $editId : ''; ?>">
                     <?php echo csrfField(); ?>
+                    <?php if ($editId > 0): ?><input type="hidden" name="id" value="<?php echo $editId; ?>"><?php endif; ?>
                     <div class="form-grid">
                         <label>Nazwa produktu *
                             <input type="text" name="name" value="<?php echo esc($form['name']); ?>" required maxlength="160" autocomplete="off">
@@ -137,8 +174,8 @@ require_once 'includes/header.php';
                         </label>
                     </div>
                     <div class="hero-actions">
-                        <button class="btn btn-primary" type="submit">Dodaj produkt</button>
-                        <a class="btn btn-ghost" href="shop.php">Wróć do sklepu</a>
+                        <button class="btn btn-primary" type="submit"><?php echo $editId > 0 ? 'Zapisz zmiany' : 'Dodaj produkt'; ?></button>
+                        <a class="btn btn-ghost" href="shop.php"><?php echo $editId > 0 ? 'Anuluj' : 'Wróć do sklepu'; ?></a>
                     </div>
                 </form>
             </div>

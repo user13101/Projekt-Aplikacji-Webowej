@@ -25,6 +25,16 @@ require_once 'includes/header.php';
             <div class="alert success">Produkt został dodany do sklepu.</div>
         </div>
     <?php endif; ?>
+    <?php if (($_GET['zapisano'] ?? '') === '1'): ?>
+        <div class="container">
+            <div class="alert success">Produkt został zaktualizowany.</div>
+        </div>
+    <?php endif; ?>
+    <?php if (($_GET['usunieto'] ?? '') === '1'): ?>
+        <div class="container">
+            <div class="alert success">Produkt został usunięty.</div>
+        </div>
+    <?php endif; ?>
     <?php if (($_GET['koszyk'] ?? '') === '1'): ?>
         <div class="container">
             <div class="alert success">Produkt został dodany do koszyka. <a class="text-link" href="koszyk.php">Przejdź do koszyka</a></div>

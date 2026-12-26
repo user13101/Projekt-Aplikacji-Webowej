@@ -15,6 +15,12 @@ export default function ShopGrid() {
     if (params.get('koszyk') === '1') {
       return { type: 'success', text: 'Produkt został dodany do koszyka.' };
     }
+    if (params.get('zapisano') === '1') {
+      return { type: 'success', text: 'Produkt został zaktualizowany.' };
+    }
+    if (params.get('usunieto') === '1') {
+      return { type: 'success', text: 'Produkt został usunięty.' };
+    }
     return null;
   });
   const [busyId, setBusyId] = useState(null);
@@ -42,6 +48,9 @@ export default function ShopGrid() {
   }, []);
 
   const isLoggedIn = Boolean(session.user);
+  const canManage = product => isLoggedIn && (
+    session.user.role === 'admin' || Number(product.created_by) === Number(session.user.id)
+  );
 
   const addToCart = async productId => {
     setBusyId(productId);
@@ -116,6 +125,22 @@ export default function ShopGrid() {
                   <a className="btn btn-primary" href="logowanie.php">Zaloguj, aby kupić</a>
                 )}
               </div>
+              {canManage(product) && (
+                <div className="card-actions">
+                  <a className="btn btn-ghost" href={`dodaj_produkt.php?id=${product.id}`}>Edytuj</a>
+                  <form
+                    method="post"
+                    action="usun_produkt.php"
+                    onSubmit={event => {
+                      if (!window.confirm('Czy na pewno usunąć?')) event.preventDefault();
+                    }}
+                  >
+                    <input type="hidden" name="csrf_token" value={session.csrfToken} />
+                    <input type="hidden" name="id" value={product.id} />
+                    <button className="btn btn-danger" type="submit">Usuń</button>
+                  </form>
+                </div>
+              )}
             </div>
           </article>
         ))}
