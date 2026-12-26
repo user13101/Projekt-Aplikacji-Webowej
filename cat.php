@@ -32,17 +32,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!verifyCsrf()) {
         $errors[] = 'Sesja wygasła lub formularz jest nieprawidłowy. Odśwież stronę i spróbuj ponownie.';
     } else {
-        $form['name'] = trim($_POST['name'] ?? '');
-        $form['email'] = trim($_POST['email'] ?? '');
-        $form['phone'] = trim($_POST['phone'] ?? '');
-        $form['city'] = trim($_POST['city'] ?? '');
-        $form['message'] = trim($_POST['message'] ?? '');
+        $form['name'] = postString('name');
+        $form['email'] = postString('email');
+        $form['phone'] = postString('phone');
+        $form['city'] = postString('city');
+        $form['message'] = postString('message');
 
         if ($form['name'] === '') {
             $errors[] = 'Podaj imię i nazwisko.';
+        } elseif (mb_strlen($form['name']) > 120) {
+            $errors[] = 'Imię i nazwisko może mieć maksymalnie 120 znaków.';
         }
-        if ($form['email'] === '' || !filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
+        if ($form['email'] === '') {
+            $errors[] = 'Podaj adres e-mail.';
+        } elseif (mb_strlen($form['email']) > 150) {
+            $errors[] = 'Adres e-mail może mieć maksymalnie 150 znaków.';
+        } elseif (!filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Podaj poprawny adres e-mail.';
+        }
+        if (mb_strlen($form['phone']) > 60) {
+            $errors[] = 'Telefon może mieć maksymalnie 60 znaków.';
+        }
+        if (mb_strlen($form['city']) > 120) {
+            $errors[] = 'Miasto może mieć maksymalnie 120 znaków.';
+        }
+        if (mb_strlen($form['message']) > 5000) {
+            $errors[] = 'Wiadomość może mieć maksymalnie 5000 znaków.';
         }
 
         if (!$errors) {
@@ -142,7 +157,7 @@ require_once 'includes/header.php';
                                 <input type="text" name="city" value="<?php echo esc($form['city']); ?>" maxlength="120" autocomplete="address-level2">
                             </label>
                             <label>Dlaczego chcesz adoptować kota?
-                                <textarea name="message" rows="5"><?php echo esc($form['message']); ?></textarea>
+                                <textarea name="message" rows="5" maxlength="5000"><?php echo esc($form['message']); ?></textarea>
                             </label>
                             <button class="btn btn-primary" type="submit">Wyślij zgłoszenie</button>
                         </form>

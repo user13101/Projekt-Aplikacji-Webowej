@@ -75,7 +75,33 @@ for page in koszyk.php dodaj_kota.php dodaj_produkt.php; do
 done
 ok "strony chronione przekierowują gościa na logowanie"
 
+curl -sS -c "$JAR" -b "$JAR" -o "$OUT" "$BASE/contact.php"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF na stronie kontaktu"
+code=$(curl -sS -c "$JAR" -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/contact.php" \
+    --data-urlencode "csrf_token=zly" --data-urlencode "name=Test" --data-urlencode "email=zly" --data-urlencode "content=Test")
+[ "$code" = "200" ] || fail "kontakt z błędnym CSRF zwrócił $code zamiast 200"
+grep -q 'Sesja wygasła' "$OUT" || fail "kontakt nie odrzucił błędnego CSRF"
+code=$(curl -sS -c "$JAR" -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/contact.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "name=Test" --data-urlencode "email=zly" --data-urlencode "content=Test")
+[ "$code" = "200" ] || fail "kontakt z błędnym e-mailem zwrócił $code zamiast 200"
+grep -q 'Podaj poprawny adres e-mail' "$OUT" || fail "kontakt nie zwalidował e-maila"
+ok "formularz kontaktowy ma CSRF i walidację e-maila"
+
+code=$(curl -sS -c "$JAR" -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/rejestracja.php" \
+    --data-urlencode "login=$LOGIN" \
+    --data-urlencode "email=$EMAIL" \
+    --data-urlencode "password=$PASSWORD" \
+    --data-urlencode "password_confirm=$PASSWORD")
+[ "$code" = "200" ] || fail "rejestracja bez CSRF zwróciła $code zamiast 200"
+grep -q 'Sesja wygasła' "$OUT" || fail "rejestracja nie odrzuciła braku CSRF"
+[ -z "$(db_val "SELECT id FROM users WHERE login = ?" "[\"$LOGIN\"]")" ] || fail "rejestracja bez CSRF utworzyła konto"
+
+curl -sS -c "$JAR" -b "$JAR" -o "$OUT" "$BASE/rejestracja.php"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF na stronie rejestracji"
 code=$(curl -sS -c "$JAR" -b "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/rejestracja.php" \
+    --data-urlencode "csrf_token=$TOKEN" \
     --data-urlencode "login=$LOGIN" \
     --data-urlencode "email=$EMAIL" \
     --data-urlencode "password=$PASSWORD" \
@@ -91,18 +117,33 @@ grep -q 'class="theme-toggle cart-link"' "$OUT" || fail "brak ikony koszyka w na
 TOKEN=$(extract_token)
 [ -n "$TOKEN" ] || fail "brak tokenu CSRF"
 
-code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/wyloguj.php")
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/wyloguj.php" \
+    --data-urlencode "csrf_token=zly")
+[ "$code" = "303" ] || fail "wylogowanie z błędnym CSRF zwróciło $code zamiast 303"
+code=$(curl -sS -b "$JAR" -o /dev/null -w '%{http_code}' "$BASE/koszyk.php")
+[ "$code" = "200" ] || fail "błędny CSRF wylogował użytkownika"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/wyloguj.php" \
+    --data-urlencode "csrf_token=$TOKEN")
 [ "$code" = "303" ] || fail "wylogowanie zwróciło $code zamiast 303"
 code=$(curl -sS -b "$JAR" -o /dev/null -w '%{http_code}' "$BASE/koszyk.php")
 [ "$code" = "302" ] || fail "po wylogowaniu koszyk nie przekierowuje na logowanie"
 
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/logowanie.php"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF na stronie logowania"
 code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/logowanie.php" \
-    --data-urlencode "login=$LOGIN" --data-urlencode "password=zle-haslo")
+    --data-urlencode "login=$LOGIN" --data-urlencode "password=$PASSWORD")
+[ "$code" = "200" ] || fail "logowanie bez CSRF zwróciło $code zamiast 200"
+grep -q 'Sesja wygasła' "$OUT" || fail "logowanie nie odrzuciło braku CSRF"
+code=$(curl -sS -b "$JAR" -o /dev/null -w '%{http_code}' "$BASE/koszyk.php")
+[ "$code" = "302" ] || fail "logowanie bez CSRF utworzyło sesję"
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' -X POST "$BASE/logowanie.php" \
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "login=$LOGIN" --data-urlencode "password=zle-haslo")
 [ "$code" = "200" ] || fail "błędne logowanie zwróciło $code zamiast 200"
 grep -q 'Nieprawidłowy login lub hasło' "$OUT" || fail "brak komunikatu o błędnym logowaniu"
 
 code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/logowanie.php" \
-    --data-urlencode "login=$LOGIN" --data-urlencode "password=$PASSWORD")
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "login=$LOGIN" --data-urlencode "password=$PASSWORD")
 [ "$code" = "303" ] || fail "poprawne logowanie zwróciło $code zamiast 303"
 curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/shop.php"
 TOKEN=$(extract_token)
