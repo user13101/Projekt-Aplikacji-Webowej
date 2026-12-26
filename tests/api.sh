@@ -232,9 +232,12 @@ PRODUCT_ID="$(json_value '$d["product"]["id"] ?? ""')"
 json_check "nowy produkt ma poprawną cenę" '$d["product"]["price"] === 49.99'
 assert_status "aktualizacja produktu przez API" 200 PATCH "/api/products/$PRODUCT_ID" '{"price":"59.50","featured":true}' "$TOKEN"
 json_check "PATCH produktu aktualizuje cenę i featured" '$d["product"]["price"] === 59.5 && $d["product"]["featured"] === true'
+assert_status "dodanie produktu do koszyka przed usunięciem" 200 POST /api/cart/items "{\"product_id\":$PRODUCT_ID,\"quantity\":1}" "$TOKEN"
+json_check "koszyk zawiera produkt przed usunięciem" '$d["cart"]["total_quantity"] === 1'
 DELETED_PRODUCT_ID="$PRODUCT_ID"
 assert_status "usunięcie produktu przez API" 200 DELETE "/api/products/$DELETED_PRODUCT_ID" "" "$TOKEN"
 assert_status "usunięty produkt zwraca 404" 404 GET "/api/products/$DELETED_PRODUCT_ID"
+[[ "$(db_val "SELECT COUNT(*) FROM cart_items WHERE product_id = ?" "[\"$DELETED_PRODUCT_ID\"]")" = "0" ]] || fail "usunięcie produktu nie usunęło pozycji koszyka"
 PRODUCT_ID=""
 
 ADOPTION_DATA='{"cat_id":1,"name":"Jan Testowy","email":"jan@example.com","phone":"500600700","city":"Warszawa","message":"Chcę adoptować Lunę."}'
