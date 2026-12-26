@@ -1,0 +1,1 @@
+.react-loading{padding:28px;border-radius:24px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-weight:600;text-align:center}.cart-add-form button:disabled,.cart-qty-form button:disabled,.cart-remove-form button:disabled,.cart-clear-form button:disabled{opacity:.65;cursor:wait}

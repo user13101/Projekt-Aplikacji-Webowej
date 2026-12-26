@@ -1,5 +1,6 @@
 <?php
 $pageTitle = 'Kocie Centrum | Koszyk';
+$reactPage = true;
 require_once 'config/db.php';
 require_once 'includes/functions.php';
 require_once 'includes/auth.php';
@@ -107,6 +108,7 @@ require_once 'includes/header.php';
     </div>
 </section>
 <section class="section">
+    <div id="react-cart-root">
     <div class="container">
         <?php if ($message): ?>
             <div class="alert success"><?php echo esc($message); ?></div>
@@ -185,6 +187,7 @@ require_once 'includes/header.php';
                 </div>
             </div>
         <?php endif; ?>
+    </div>
     </div>
 </section>
 <?php require_once 'includes/footer.php'; ?>

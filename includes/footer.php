@@ -15,6 +15,9 @@
         </div>
     </div>
 </footer>
+<?php if (!empty($reactPage)): ?>
+    <script type="module" src="assets/react/app.js?v=<?php echo (int)(@filemtime(__DIR__ . '/../assets/react/app.js') ?: time()); ?>"></script>
+<?php endif; ?>
 <script src="assets/js/app.js?v=<?php echo (int)(@filemtime(__DIR__ . '/../assets/js/app.js') ?: time()); ?>" defer></script>
 </body>
 </html>
