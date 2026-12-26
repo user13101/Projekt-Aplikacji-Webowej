@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($login === '' || $password === '') {
         $error = 'Podaj login i hasło.';
     } else {
-        $user = fetchOne($pdo, 'SELECT id, login, email, password FROM users WHERE login = :login LIMIT 1', ['login' => $login]);
+        $user = fetchOne($pdo, 'SELECT id, login, email, password, role FROM users WHERE login = :login LIMIT 1', ['login' => $login]);
         if ($user && password_verify($password, $user['password'])) {
             loginUser($user);
             header('Location: index.php', true, 303);

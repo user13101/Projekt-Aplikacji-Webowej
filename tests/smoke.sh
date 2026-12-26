@@ -198,4 +198,22 @@ curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/koszyk.php"
 grep -q 'Koszyk jest pusty' "$OUT" || fail "brak widoku pustego koszyka"
 ok "zmiana ilości, usuwanie i czyszczenie koszyka działają"
 
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php")
+[ "$code" = "403" ] || fail "zwykły użytkownik powinien otrzymać 403 w panelu admina (otrzymano $code)"
+grep -q 'Brak uprawnień' "$OUT" || fail "brak komunikatu o braku uprawnień do panelu admina"
+ok "zwykły użytkownik nie ma dostępu do panelu administratora"
+
+curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/wyloguj.php"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/logowanie.php" \
+    --data-urlencode "login=admin" --data-urlencode "password=AdminAdmin")
+[ "$code" = "303" ] || fail "logowanie administratora zwróciło $code zamiast 303"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/admin.php"
+grep -q 'Panel administratora' "$OUT" || fail "brak panelu administratora"
+grep -q 'Koty w bazie' "$OUT" || fail "brak sekcji kotów w panelu administratora"
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php?section=users")
+[ "$code" = "200" ] || fail "sekcja użytkowników zwróciła $code zamiast 200"
+grep -q 'Użytkownicy' "$OUT" || fail "brak sekcji użytkowników w panelu administratora"
+curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/wyloguj.php"
+ok "administrator loguje się i widzi panel administratora"
+
 echo "Wszystkie testy smoke zakończone sukcesem."

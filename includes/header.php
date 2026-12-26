@@ -106,6 +106,9 @@ if ($authUser && isset($pdo)) {
                     <div class="profile-dropdown">
                         <p class="profile-login"><?php echo esc($authUser['login']); ?></p>
                         <p class="profile-email"><?php echo esc($authUser['email']); ?></p>
+                        <?php if (isAdmin()): ?>
+                            <a class="profile-admin" href="admin.php">Panel administratora</a>
+                        <?php endif; ?>
                         <form method="post" action="wyloguj.php">
                             <?php echo csrfField(); ?>
                             <button class="profile-logout" type="submit">Wyloguj się</button>

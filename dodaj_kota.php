@@ -87,8 +87,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors) {
             try {
                 $stmt = $pdo->prepare(
-                    'INSERT INTO cats (name, breed, age, temperament, status, short_description, description, image, featured)
-                     VALUES (:name, :breed, :age, :temperament, :status, :short_description, :description, :image, :featured)'
+                    'INSERT INTO cats (name, breed, age, temperament, status, short_description, description, image, featured, created_by)
+                     VALUES (:name, :breed, :age, :temperament, :status, :short_description, :description, :image, :featured, :created_by)'
                 );
                 $stmt->execute([
                     'name' => $form['name'],
@@ -100,6 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'description' => $form['description'],
                     'image' => $form['image'],
                     'featured' => $form['featured'] === '1' ? 1 : 0,
+                    'created_by' => (int)currentUser()['id'],
                 ]);
                 $newId = (int)$pdo->lastInsertId();
                 header('Location: cat.php?id=' . $newId, true, 303);

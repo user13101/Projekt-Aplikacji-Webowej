@@ -65,8 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors) {
             try {
                 $stmt = $pdo->prepare(
-                    'INSERT INTO products (name, category, description, price, image, featured)
-                     VALUES (:name, :category, :description, :price, :image, :featured)'
+                    'INSERT INTO products (name, category, description, price, image, featured, created_by)
+                     VALUES (:name, :category, :description, :price, :image, :featured, :created_by)'
                 );
                 $stmt->execute([
                     'name' => $form['name'],
@@ -75,6 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'price' => $price,
                     'image' => $form['image'],
                     'featured' => $form['featured'] === '1' ? 1 : 0,
+                    'created_by' => (int)currentUser()['id'],
                 ]);
                 header('Location: shop.php?dodano=1', true, 303);
                 exit;

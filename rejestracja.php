@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Hasła nie są takie same.';
         }
 
-        if (!$errors) {
+if (!$errors) {
             try {
                 $stmt = $pdo->prepare('INSERT INTO users (login, email, password) VALUES (:login, :email, :password)');
                 $stmt->execute([
@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'id' => (int)$pdo->lastInsertId(),
                     'login' => $login,
                     'email' => $email,
+                    'role' => 'user',
                 ]);
                 header('Location: index.php', true, 303);
                 exit;
@@ -68,6 +69,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $errors[] = 'Nie udało się utworzyć konta. Spróbuj ponownie później.';
                 }
+            }
+        }
+    }
+}
             }
         }
     }
