@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/validation.php';
 require_once __DIR__ . '/../includes/auth.php';
 
 ini_set('serialize_precision', '-1');
@@ -82,24 +83,6 @@ function apiString(array $data, string $key): string {
     return is_string($value) ? trim($value) : '';
 }
 
-function apiBoolInt(mixed $value): ?int {
-    if (is_bool($value)) {
-        return $value ? 1 : 0;
-    }
-    if ($value === 0 || $value === 1 || $value === '0' || $value === '1') {
-        return (int)$value;
-    }
-    if (is_string($value)) {
-        $normalized = strtolower(trim($value));
-        if ($normalized === 'true') {
-            return 1;
-        }
-        if ($normalized === 'false') {
-            return 0;
-        }
-    }
-    return null;
-}
 
 function apiCsrfTokenFrom(array $data): string {
     $header = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
@@ -133,12 +116,6 @@ function apiRequireAdmin(): array {
     return $user;
 }
 
-function apiCanManage(array $user, array $record): bool {
-    if (($user['role'] ?? 'user') === 'admin') {
-        return true;
-    }
-    return isset($record['created_by']) && (int)$record['created_by'] === (int)$user['id'];
-}
 
 function apiUserPayload(array $user): array {
     return [

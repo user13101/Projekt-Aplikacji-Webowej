@@ -29,7 +29,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: pdo_mysql, mbstring
+          extensions: pdo_mysql, mbstring, curl
 
       - name: Instalacja klienta MySQL
         run: |
@@ -47,9 +47,9 @@ jobs:
       - name: Testy jednostkowe
         run: php tests/unit.php
 
-      - name: Testy integracyjne
+      - name: Testy integracyjne, bezpieczeństwa i obciążeniowe
         run: |
-          php -S 127.0.0.1:8080 router.php > /tmp/php-server.log 2>&1 &
+          PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8080 router.php > /tmp/php-server.log 2>&1 &
           SERVER_PID=$!
           sleep 1
           set +e
@@ -57,9 +57,13 @@ jobs:
           SMOKE_STATUS=$?
           bash tests/api.sh http://127.0.0.1:8080
           API_STATUS=$?
+          bash tests/security.sh http://127.0.0.1:8080
+          SECURITY_STATUS=$?
+          php tests/load.php http://127.0.0.1:8080 100 5
+          LOAD_STATUS=$?
           set -e
           kill "$SERVER_PID" 2>/dev/null || true
-          if [ "$SMOKE_STATUS" -ne 0 ] || [ "$API_STATUS" -ne 0 ]; then
+          if [ "$SMOKE_STATUS" -ne 0 ] || [ "$API_STATUS" -ne 0 ] || [ "$SECURITY_STATUS" -ne 0 ] || [ "$LOAD_STATUS" -ne 0 ]; then
             cat /tmp/php-server.log
             exit 1
           fi
