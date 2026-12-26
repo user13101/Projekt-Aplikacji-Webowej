@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Hasła nie są takie same.';
         }
 
-if (!$errors) {
+        if (!$errors) {
             try {
                 $stmt = $pdo->prepare('INSERT INTO users (login, email, password) VALUES (:login, :email, :password)');
                 $stmt->execute([
@@ -69,10 +69,6 @@ if (!$errors) {
                 } else {
                     $errors[] = 'Nie udało się utworzyć konta. Spróbuj ponownie później.';
                 }
-            }
-        }
-    }
-}
             }
         }
     }

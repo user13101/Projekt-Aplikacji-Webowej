@@ -203,9 +203,14 @@ code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php")
 grep -q 'Brak uprawnień' "$OUT" || fail "brak komunikatu o braku uprawnień do panelu admina"
 ok "zwykły użytkownik nie ma dostępu do panelu administratora"
 
-curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/wyloguj.php"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/wyloguj.php" \
+    --data-urlencode "csrf_token=$TOKEN")
+[ "$code" = "303" ] || fail "wylogowanie administratora-testu zwróciło $code zamiast 303"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/logowanie.php"
+TOKEN=$(extract_token)
+[ -n "$TOKEN" ] || fail "brak tokenu CSRF na stronie logowania administratora"
 code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/logowanie.php" \
-    --data-urlencode "login=admin" --data-urlencode "password=AdminAdmin")
+    --data-urlencode "csrf_token=$TOKEN" --data-urlencode "login=admin" --data-urlencode "password=AdminAdmin")
 [ "$code" = "303" ] || fail "logowanie administratora zwróciło $code zamiast 303"
 curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/admin.php"
 grep -q 'Panel administratora' "$OUT" || fail "brak panelu administratora"
@@ -213,7 +218,8 @@ grep -q 'Koty w bazie' "$OUT" || fail "brak sekcji kotów w panelu administrator
 code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php?section=users")
 [ "$code" = "200" ] || fail "sekcja użytkowników zwróciła $code zamiast 200"
 grep -q 'Użytkownicy' "$OUT" || fail "brak sekcji użytkowników w panelu administratora"
-curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/wyloguj.php"
+curl -sS -b "$JAR" -c "$JAR" -o /dev/null -X POST "$BASE/wyloguj.php" \
+    --data-urlencode "csrf_token=$TOKEN"
 ok "administrator loguje się i widzi panel administratora"
 
 echo "Wszystkie testy smoke zakończone sukcesem."
