@@ -21,8 +21,8 @@
   --radius-lg: 32px;
   --shadow: 0 10px 30px rgba(115, 71, 29, 0.08);
   --container: min(1200px, calc(100% - 32px));
-  --font-body: 'Outfit', sans-serif;
-  --font-display: 'Playfair Display', serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 html[data-theme="dark"] {
   color-scheme: dark;

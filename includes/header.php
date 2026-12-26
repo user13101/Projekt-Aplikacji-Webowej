@@ -21,9 +21,6 @@ if ($authUser && isset($pdo)) {
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <meta name="description" content="Rozbudowana strona o kotach zgodna z XAMPP: adopcje, blog, galeria, sklep i panel opinii.">
     <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t}}catch(e){}})();</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css?v=<?php echo (int)(@filemtime(__DIR__ . '/../assets/css/style.css') ?: time()); ?>">
     <?php if (!empty($reactPage)): ?>
         <link rel="stylesheet" href="assets/react/app.css?v=<?php echo (int)(@filemtime(__DIR__ . '/../assets/react/app.css') ?: time()); ?>">
