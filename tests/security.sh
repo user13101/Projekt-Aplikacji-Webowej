@@ -20,6 +20,7 @@ export SECURITY_ROOT="$ROOT"
 
 TMP_DIR="$(mktemp -d)"
 JAR="$TMP_DIR/user.txt"
+ADMIN_JAR="$TMP_DIR/admin.txt"
 LOGIN_JAR="$TMP_DIR/login.txt"
 FORM_JAR="$TMP_DIR/form.txt"
 OUT="$TMP_DIR/out.txt"
@@ -30,6 +31,7 @@ PASSWORD="TestHaslo123!"
 TOKEN=""
 USER_ID=""
 CAT_ID=""
+ROLE_CAT_ID=""
 PRODUCT_ID=""
 CHECKS=0
 
@@ -53,6 +55,9 @@ db_do() {
 cleanup() {
     if [ -n "$CAT_ID" ]; then
         db_do "DELETE FROM cats WHERE id = ?" "[\"$CAT_ID\"]" >/dev/null 2>&1 || true
+    fi
+    if [ -n "$ROLE_CAT_ID" ]; then
+        db_do "DELETE FROM cats WHERE id = ?" "[\"$ROLE_CAT_ID\"]" >/dev/null 2>&1 || true
     fi
     if [ -n "$PRODUCT_ID" ]; then
         db_do "DELETE FROM products WHERE id = ?" "[\"$PRODUCT_ID\"]" >/dev/null 2>&1 || true
@@ -214,5 +219,72 @@ code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php")
 code=$(curl -sS -b "$FORM_JAR" -o /dev/null -w '%{http_code}' "$BASE/admin.php")
 [ "$code" = "302" ] || fail "gość w admin.php otrzymał $code zamiast 302"
 ok "panel admin.php: gość 302, zwykły użytkownik 403"
+
+fetch_token "$ADMIN_JAR"
+ADMIN_LOGIN_DATA='{"login":"admin","password":"AdminAdmin"}'
+api_status 200 POST /api/auth/login "$ADMIN_LOGIN_DATA" "$TOKEN" "$ADMIN_JAR"
+[ "$(json_value '$d["user"]["role"] ?? ""')" = "admin" ] || fail "logowanie administratora nie zwróciło roli admin"
+
+fetch_token "$ADMIN_JAR"
+ROLE_CAT_DATA="$(json_body "{\"name\":\"Sec Rola Kot $LOGIN\",\"breed\":\"Testowa\",\"age\":2,\"temperament\":\"Spokojny\",\"status\":\"Dostępny\",\"short_description\":\"Opis\",\"description\":\"Opis testowy\",\"image\":\"assets/img/cat.svg\",\"featured\":false}")"
+api_status 201 POST /api/cats "$ROLE_CAT_DATA" "$TOKEN" "$ADMIN_JAR"
+ROLE_CAT_ID="$(json_value '$d["cat"]["id"] ?? ""')"
+[ -n "$ROLE_CAT_ID" ] || fail "nie utworzono kota testowego do sprawdzenia ról"
+
+curl -sS -b "$ADMIN_JAR" -c "$ADMIN_JAR" -o "$OUT" "$BASE/admin.php?section=users"
+ADMIN_TOKEN="$(grep -oP 'name="csrf_token" value="\K[^"]+' "$OUT" | head -n1)"
+[ -n "$ADMIN_TOKEN" ] || fail "brak tokenu CSRF w panelu administratora"
+code=$(curl -sS -b "$ADMIN_JAR" -c "$ADMIN_JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/admin.php?section=users" \
+    --data-urlencode "csrf_token=$ADMIN_TOKEN" \
+    --data-urlencode "action=role" \
+    --data-urlencode "id=$USER_ID" \
+    --data-urlencode "role=admin")
+[ "$code" = "303" ] || fail "awans użytkownika przez panel zwrócił $code zamiast 303"
+[ "$(db_val "SELECT role FROM users WHERE id = ?" "[\"$USER_ID\"]")" = "admin" ] || fail "awans nie zapisał roli admin w bazie"
+
+api_status 200 GET /api/auth/me
+[ "$(json_value '$d["user"]["role"] ?? ""')" = "admin" ] || fail "awans nie jest widoczny w /api/auth/me bez ponownego logowania"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/shop.php"
+grep -q 'class="profile-admin"' "$OUT" || fail "awansowany użytkownik nie widzi linku Panel administratora w nagłówku"
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php")
+[ "$code" = "200" ] || fail "awansowany użytkownik nie ma dostępu do admin.php ($code)"
+fetch_token "$JAR"
+api_status 200 PATCH "/api/cats/$ROLE_CAT_ID" '{"status":"Zarezerwowany"}' "$TOKEN"
+ok "awans działa natychmiast na aktywną sesję"
+
+curl -sS -b "$ADMIN_JAR" -c "$ADMIN_JAR" -o "$OUT" "$BASE/admin.php?section=users"
+ADMIN_TOKEN="$(grep -oP 'name="csrf_token" value="\K[^"]+' "$OUT" | head -n1)"
+[ -n "$ADMIN_TOKEN" ] || fail "brak tokenu CSRF po ponownym otwarciu panelu administratora"
+code=$(curl -sS -b "$ADMIN_JAR" -c "$ADMIN_JAR" -o /dev/null -w '%{http_code}' -X POST "$BASE/admin.php?section=users" \
+    --data-urlencode "csrf_token=$ADMIN_TOKEN" \
+    --data-urlencode "action=role" \
+    --data-urlencode "id=$USER_ID" \
+    --data-urlencode "role=user")
+[ "$code" = "303" ] || fail "degradacja użytkownika przez panel zwróciła $code zamiast 303"
+[ "$(db_val "SELECT role FROM users WHERE id = ?" "[\"$USER_ID\"]")" = "user" ] || fail "degradacja nie zapisała roli user w bazie"
+
+api_status 200 GET /api/auth/me
+[ "$(json_value '$d["user"]["role"] ?? ""')" = "user" ] || fail "degradacja nie jest widoczna w /api/auth/me bez ponownego logowania"
+code=$(curl -sS -b "$JAR" -o "$OUT" -w '%{http_code}' "$BASE/admin.php")
+[ "$code" = "403" ] || fail "zdegradowany użytkownik nadal ma dostęp do admin.php ($code)"
+grep -q 'Brak uprawnień' "$OUT" || fail "zdegradowany użytkownik nie widzi komunikatu o braku uprawnień"
+curl -sS -b "$JAR" -c "$JAR" -o "$OUT" "$BASE/shop.php"
+if grep -q 'class="profile-admin"' "$OUT"; then
+    fail "zdegradowany użytkownik nadal widzi link Panel administratora w nagłówku"
+fi
+fetch_token "$JAR"
+api_status 403 PATCH "/api/cats/$ROLE_CAT_ID" '{"status":"Dostępny"}' "$TOKEN"
+ok "degradacja odbiera uprawnienia natychmiast na aktywnej sesji"
+
+db_do "DELETE FROM cart_items WHERE user_id = ?" "[\"$USER_ID\"]"
+db_do "DELETE FROM users WHERE id = ?" "[\"$USER_ID\"]"
+api_status 200 GET /api/auth/me
+[ "$(json_value '$d["user"] === null')" = "true" ] || fail "/api/auth/me nadal zwraca usuniętego użytkownika"
+code=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{http_code}' "$BASE/admin.php")
+loc=$(curl -sS -b "$JAR" -c "$JAR" -o /dev/null -w '%{redirect_url}' "$BASE/admin.php")
+[ "$code" = "302" ] || fail "usunięty użytkownik w admin.php otrzymał $code zamiast 302"
+[[ "$loc" == *"logowanie.php" ]] || fail "usunięty użytkownik nie został przekierowany na logowanie ($loc)"
+api_status 401 PATCH "/api/cats/$ROLE_CAT_ID" '{"status":"Dostępny"}' "$TOKEN"
+ok "usunięty użytkownik traci dostęp natychmiast"
 
 echo "Wszystkie testy bezpieczeństwa zakończone sukcesem ($CHECKS sprawdzeń)."
