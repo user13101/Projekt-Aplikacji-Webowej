@@ -177,7 +177,7 @@ require_once 'includes/header.php';
                 </div>
                 <div class="cart-summary-actions">
                     <a class="btn btn-ghost" href="shop.php">Kontynuuj zakupy</a>
-                    <form method="post" action="koszyk.php">
+                    <form class="cart-clear-form" method="post" action="koszyk.php">
                         <?php echo csrfField(); ?>
                         <input type="hidden" name="action" value="clear">
                         <button class="btn btn-ghost" type="submit">Wyczyść koszyk</button>
