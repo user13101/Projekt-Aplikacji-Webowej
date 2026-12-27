@@ -11,10 +11,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (isset($GLOBALS['pdo']) && $GLOBALS['pdo'] instanceof PDO) {
-    ensureAdminSchema($GLOBALS['pdo']);
-}
-
 function resetCurrentUserCache(): void {
     $GLOBALS['auth_user_cache_loaded'] = false;
     $GLOBALS['auth_user_cache'] = null;
