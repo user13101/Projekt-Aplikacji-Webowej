@@ -10,7 +10,6 @@ if (!isLoggedIn()) {
     exit;
 }
 
-ensureCartTable($pdo);
 $userId = (int)currentUser()['id'];
 $errors = [];
 $statusMessages = [

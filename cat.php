@@ -11,7 +11,6 @@ if (!$cat) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    ensureCatViewsColumn($pdo);
     $stmt = $pdo->prepare('UPDATE cats SET views = views + 1 WHERE id = :id');
     $stmt->execute(['id' => $id]);
     $cat['views'] = (int)($cat['views'] ?? 0) + 1;

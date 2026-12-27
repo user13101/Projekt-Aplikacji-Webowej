@@ -314,7 +314,6 @@ function apiCartItemPayload(array $row): array {
 }
 
 function apiCartPayload(PDO $pdo, int $userId): array {
-    ensureCartTable($pdo);
     $stmt = $pdo->prepare(
         'SELECT p.id, p.name, p.category, p.description, p.price, p.image, ci.quantity
          FROM cart_items ci
@@ -344,7 +343,6 @@ function handleCart(PDO $pdo): void {
     $method = apiRequireMethod('GET', 'DELETE');
     $user = apiRequireAuth();
     $userId = (int)$user['id'];
-    ensureCartTable($pdo);
     if ($method === 'GET') {
         apiRespond(200, ['cart' => apiCartPayload($pdo, $userId)]);
     }
@@ -380,7 +378,6 @@ function handleCartItems(PDO $pdo): void {
         apiError('Popraw dane koszyka.', 422, $errors);
     }
 
-    ensureCartTable($pdo);
     $stmt = $pdo->prepare(
         'INSERT INTO cart_items (user_id, product_id, quantity)
          VALUES (:user_id, :product_id, :quantity)
@@ -402,7 +399,6 @@ function handleCartItem(PDO $pdo, int $productId): void {
     $method = apiRequireMethod('GET', 'PUT', 'PATCH', 'DELETE');
     $user = apiRequireAuth();
     $userId = (int)$user['id'];
-    ensureCartTable($pdo);
     $stmt = $pdo->prepare(
         'SELECT p.id, p.name, p.category, p.description, p.price, p.image, ci.quantity
          FROM cart_items ci

@@ -44,64 +44,7 @@ function postString(string $key): string {
     return is_string($value) ? trim($value) : '';
 }
 
-function ensureCatViewsColumn(PDO $pdo): void {
-    static $ensured = false;
-    if ($ensured) {
-        return;
-    }
-    $stmt = $pdo->query("SHOW COLUMNS FROM cats LIKE 'views'");
-    if (!$stmt->fetch()) {
-        $pdo->exec('ALTER TABLE cats ADD COLUMN views INT NOT NULL DEFAULT 0 AFTER featured');
-    }
-    $ensured = true;
-}
-
-function ensureCartTable(PDO $pdo): void {
-    static $ensured = false;
-    if ($ensured) {
-        return;
-    }
-    $stmt = $pdo->query("SHOW TABLES LIKE 'cart_items'");
-    if (!$stmt->fetchColumn()) {
-        $pdo->exec('CREATE TABLE cart_items (
-            id INT(11) NOT NULL AUTO_INCREMENT,
-            user_id INT(11) NOT NULL,
-            product_id INT(11) NOT NULL,
-            quantity INT(11) NOT NULL DEFAULT 1,
-            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            UNIQUE KEY user_product (user_id, product_id),
-            KEY cart_user (user_id),
-            KEY cart_product (product_id),
-            CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-            CONSTRAINT fk_cart_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci');
-    } else {
-        $foreignKeys = [
-            'fk_cart_user' => ['user_id', 'users'],
-            'fk_cart_product' => ['product_id', 'products'],
-        ];
-        foreach ($foreignKeys as $name => [$column, $refTable]) {
-            $check = $pdo->prepare(
-                'SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE
-                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = :table
-                 AND COLUMN_NAME = :column AND REFERENCED_TABLE_NAME = :ref'
-            );
-            $check->execute(['table' => 'cart_items', 'column' => $column, 'ref' => $refTable]);
-            if ((int)$check->fetchColumn() === 0) {
-                $pdo->exec("DELETE ci FROM cart_items ci LEFT JOIN `$refTable` r ON r.id = ci.`$column` WHERE r.id IS NULL");
-                $pdo->exec("ALTER TABLE cart_items ADD CONSTRAINT `$name` FOREIGN KEY (`$column`) REFERENCES `$refTable` (`id`) ON DELETE CASCADE");
-            }
-        }
-    }
-    if (session_status() === PHP_SESSION_ACTIVE) {
-        $_SESSION['cart_table_ready'] = true;
-    }
-    $ensured = true;
-}
-
 function cartItemCount(PDO $pdo, int $userId): int {
-    ensureCartTable($pdo);
     $stmt = $pdo->prepare('SELECT COALESCE(SUM(quantity), 0) FROM cart_items WHERE user_id = :user_id');
     $stmt->execute(['user_id' => $userId]);
     return (int)$stmt->fetchColumn();
@@ -129,41 +72,6 @@ function favButton(string $type, int $id, string $name, string $extraClass = '',
         $html .= '<span class="fav-btn-label">Do ulubionych</span>';
     }
     return $html . '</button>';
-}
-
-function ensureAdminSchema(PDO $pdo): void {
-    static $ensured = false;
-    if ($ensured) {
-        return;
-    }
-    $columns = [
-        'users' => ['role' => "ALTER TABLE users ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user' AFTER password"],
-        'cats' => ['created_by' => 'ALTER TABLE cats ADD COLUMN created_by INT NULL AFTER id'],
-        'products' => ['created_by' => 'ALTER TABLE products ADD COLUMN created_by INT NULL AFTER id'],
-        'blog_posts' => ['created_by' => 'ALTER TABLE blog_posts ADD COLUMN created_by INT NULL AFTER id'],
-        'testimonials' => ['created_by' => 'ALTER TABLE testimonials ADD COLUMN created_by INT NULL AFTER id'],
-    ];
-    foreach ($columns as $table => $definitions) {
-        foreach ($definitions as $column => $sql) {
-            $exists = $pdo->query("SHOW COLUMNS FROM `$table` LIKE '$column'")->fetch();
-            if (!$exists) {
-                $pdo->exec($sql);
-            }
-        }
-    }
-    $admin = $pdo->query("SELECT id FROM users WHERE role = 'admin' LIMIT 1")->fetch();
-    if (!$admin) {
-        $stmt = $pdo->prepare("SELECT id FROM users WHERE login = 'admin' LIMIT 1");
-        $stmt->execute();
-        $existing = $stmt->fetch();
-        if ($existing) {
-            $pdo->prepare("UPDATE users SET role = 'admin' WHERE id = :id")->execute(['id' => $existing['id']]);
-        } else {
-            $stmt = $pdo->prepare("INSERT INTO users (login, email, password, role) VALUES ('admin', 'admin@kociecentrum.local', :password, 'admin')");
-            $stmt->execute(['password' => password_hash('AdminAdmin', PASSWORD_DEFAULT)]);
-        }
-    }
-    $ensured = true;
 }
 
 function czasTemu(string $data): string {
