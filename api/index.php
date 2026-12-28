@@ -21,7 +21,6 @@ try {
         apiRespond(200, [
             'name' => 'Kocie Centrum API',
             'version' => '1.0',
-            'documentation' => 'docs/openapi.yaml',
             'postman' => 'docs/Kocie-Centrum.postman_collection.json',
         ]);
     }
