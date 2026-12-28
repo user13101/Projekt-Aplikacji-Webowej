@@ -1,0 +1,1280 @@
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="KocieCentrum" version="24.0.0">
+  <diagram id="page-home" name="home">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="01 · Strona główna (desktop)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="690" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Zaloguj" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;Nagłówek H1&lt;/b&gt;&lt;br&gt;Krótki opis portalu i CTA" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.5;fontSize=15;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=18;spacingRight=18;spacingTop=16;spacingBottom=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="440" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Wylosuj kota" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="58" y="220" width="128" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Zobacz koty" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="196" y="220" width="132" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Ilustracja kota" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#94a3b8;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="496" y="108" width="364" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Wyróżnione koty" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=15;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="312" width="250" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Zdjęcie kota" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="320" width="234" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="252" y="328" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Luna" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="404" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="Rasa · wiek · status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="426" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Poznaj i adoptuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="448" width="128" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="315" y="312" width="250" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Zdjęcie kota" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="323" y="320" width="234" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="527" y="328" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="Milo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="404" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Rasa · wiek · status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="426" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Poznaj i adoptuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="448" width="128" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="312" width="250" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Zdjęcie kota" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="598" y="320" width="234" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="802" y="328" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Nori" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="404" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="Rasa · wiek · status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="426" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="Poznaj i adoptuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="448" width="128" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="Poradnik i opinie" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=15;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="492" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="Karty wpisów bloga (3) → link do Poradnika" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="400" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="Opinie klientów (3 karty)" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="460" y="520" width="400" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-cats" name="cats">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="02 · Lista kotów i statystyki (React CatsExplorer)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="622" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Koszyk 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672" y="58" width="62" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Moje konto" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Baza kotów&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.3;fontSize=16;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="250" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Dodaj kota" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="730" y="110" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;6&lt;/b&gt;&lt;br&gt;kotów w bazie" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="196" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;4&lt;/b&gt;&lt;br&gt;dostępne" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="248" y="160" width="196" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;128&lt;/b&gt;&lt;br&gt;łączne wyświetlenia" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="456" y="160" width="196" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;Luna&lt;/b&gt;&lt;br&gt;najczęściej oglądany" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="664" y="160" width="196" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Szukaj: imię lub rasa..." style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Status: wszystkie ▼" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="352" y="230" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="278" width="250" height="262" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Zdjęcie kota" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="286" width="234" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="252" y="294" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Luna" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=15;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="404" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Dostępny · rasa · wiek" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="428" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="Krótki opis kota..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="447" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Wyświetlenia: 42" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="466" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Poznaj i adoptuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="500" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="Edytuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="500" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Usuń" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b91c1c;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#b91c1c;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="220" y="500" width="42" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="315" y="278" width="250" height="262" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Zdjęcie kota" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="323" y="286" width="234" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="527" y="294" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="Milo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=15;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="404" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="Dostępny · rasa · wiek" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="428" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="Krótki opis kota..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="447" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="Wyświetlenia: 42" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="466" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="Poznaj i adoptuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="500" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="Edytuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="445" y="500" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="Usuń" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b91c1c;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#b91c1c;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="495" y="500" width="42" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="278" width="250" height="262" as="geometry" />
+        </mxCell>
+        <mxCell id="44" value="Zdjęcie kota" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="598" y="286" width="234" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="45" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="802" y="294" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="46" value="Nori" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=15;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="404" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="47" value="Dostępny · rasa · wiek" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="428" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="48" value="Krótki opis kota..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="447" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="49" value="Wyświetlenia: 42" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="466" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="50" value="Poznaj i adoptuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="500" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="51" value="Edytuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="720" y="500" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="52" value="Usuń" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b91c1c;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#b91c1c;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="770" y="500" width="42" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="53" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="54" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-profile" name="profile">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="03 · Profil kota i formularz adopcyjny" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="622" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Koszyk 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672" y="58" width="62" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Moje konto" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Zdjęcie kota" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#94a3b8;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="330" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;Luna · Brytyjski krótkowłosy&lt;/b&gt;&lt;br&gt;Wiek: 2 lata · Temperament: spokojna&lt;br&gt;Status: Dostępny · Wyświetlenia: 43&lt;br&gt;Opis kota..." style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=13;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingRight=16;spacingTop=14;spacingBottom=14;" vertex="1" parent="1">
+          <mxGeometry x="390" y="108" width="470" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="♡ Ulubione" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="404" y="284" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Wypełnij formularz" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="514" y="284" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Edytuj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="674" y="284" width="78" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Usuń" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="762" y="284" width="82" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Sekcja adopcji" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=15;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;Jak wygląda proces?&lt;/b&gt;&lt;br&gt;1. Wybierz kota&lt;br&gt;2. Wypełnij formularz&lt;br&gt;3. Kontakt opiekuna&lt;br&gt;4. Spotkanie i adopcja" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingRight=14;spacingTop=14;spacingBottom=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="366" width="290" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="350" y="366" width="510" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Wyślij zgłoszenie (csrf_token ukryty w formularzu)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="366" y="376" width="478" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="Imię i nazwisko *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="366" y="399" width="232" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Jan Kowalski" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="366" y="416" width="232" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Adres e-mail *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="606" y="399" width="238" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="jan@example.com" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="606" y="416" width="238" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Telefon / miasto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="366" y="450" width="478" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="opcjonalne" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="366" y="467" width="478" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="Dlaczego chcesz adoptować kota?" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="366" y="500" width="320" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Treść wiadomości..." style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="366" y="517" width="320" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="Wyślij zgłoszenie" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="700" y="517" width="144" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-shop" name="shop">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="04 · Sklep i dodawanie do koszyka (React ShopGrid)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="622" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Koszyk 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672" y="58" width="62" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Moje konto" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Sklep&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.3;fontSize=16;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="200" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Dodaj produkt" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="730" y="110" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="196" width="250" height="306" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Zdjęcie produktu" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="204" width="234" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="252" y="212" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Legowisko Chmurka" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="346" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Kategoria · opis produktu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="370" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="149,99 zł" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="392" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="Dodaj do koszyka" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="456" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="315" y="196" width="250" height="306" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="Zdjęcie produktu" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="323" y="204" width="234" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="527" y="212" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Drapak Skyline" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="346" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="Kategoria · opis produktu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="370" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="299,00 zł" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="392" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Dodaj do koszyka" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="329" y="456" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="196" width="250" height="306" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Zdjęcie produktu" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="598" y="204" width="234" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="802" y="212" width="26" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Wędka Meteor" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="346" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="Kategoria · opis produktu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="370" width="222" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="39,90 zł" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="392" width="222" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="Dodaj do koszyka" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="604" y="456" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="Gość widzi „Zaloguj, aby kupić”; po zalogowaniu „Dodaj do koszyka” (POST /api/cart/items + X-CSRF-Token)." style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="518" width="820" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-login" name="login">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="05 · Logowanie (formularz PHP z CSRF)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="690" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Zaloguj" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="250" y="114" width="400" height="392" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Zaloguj się" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="132" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Wpisz login i hasło, aby wrócić do Kociego Centrum." style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="172" width="340" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Login *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="204" width="340" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="np. anna" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="222" width="340" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Hasło *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="272" width="340" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="••••••••" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="290" width="340" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Zaloguj się" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="352" width="340" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Nie masz jeszcze konta? Zarejestruj się" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="412" width="360" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="csrf_token (ukryte pole) · walidacja po stronie serwera · błędy w alercie" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="454" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-register" name="register">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="06 · Rejestracja konta" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="690" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Zaloguj" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="104" width="420" height="438" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Załóż konto w Kocim Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=19;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="120" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Login *  (max 50 znaków, unikalny)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="160" width="360" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="np. anna" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="176" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Adres e-mail *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="220" width="360" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="anna@example.com" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="236" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Hasło *  (minimum 8 znaków)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="280" width="360" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="••••••••" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="296" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Powtórz hasło *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="340" width="360" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="••••••••" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="356" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Załóż konto" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="404" width="360" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="Masz już konto? Zaloguj się" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="456" width="380" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="csrf_token · hasło zapisywane przez password_hash()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=top;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="494" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-form" name="form">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="07 · Formularz dodawania / edycji kota (i produktu)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="622" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Koszyk 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672" y="58" width="62" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Moje konto" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Dodaj kota / Edytuj kota&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.3;fontSize=15;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="380" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="⚠ Popraw dane: imię jest wymagane, wiek musi być liczbą 0–40." style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#991b1b;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="152" width="820" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Imię kota *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="198" width="250" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="np. Mruczek" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="214" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Rasa *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="198" width="250" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="np. Dachowiec" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="214" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Wiek (0–40) *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="198" width="130" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="2" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="214" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="Status *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="730" y="198" width="130" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Dostępny ▼" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="730" y="214" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="Temperament *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="258" width="400" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="np. spokojny, czuły" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="274" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Zdjęcie (ścieżka lub URL) *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="470" y="258" width="390" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="assets/img/cat.svg" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="470" y="274" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Krótki opis *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="318" width="300" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Krótki opis na karcie kota..." style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="334" width="820" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="Pełny opis *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="378" width="300" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Dłuższy opis kota..." style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="394" width="820" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="☐ Wyróżniony na stronie głównej" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Zapisz" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="508" width="120" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="Anuluj" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="172" y="508" width="120" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="csrf_token (ukryte) · walidacja serwera · produkt: nazwa, kategoria, cena, opis, zdjęcie" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="316" y="508" width="544" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-admin" name="admin">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="08 · Panel administratora (admin.php?section=users)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="622" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Koszyk 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672" y="58" width="62" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Moje konto" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Panel administratora&lt;/b&gt;&lt;br&gt;Koty&lt;br&gt;Produkty&lt;br&gt;Poradniki&lt;br&gt;Opinie&lt;br&gt;Adopcje&lt;br&gt;Wiadomości&lt;br&gt;Użytkownicy  ◀" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=6;spacingTop=14;spacingBottom=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="170" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;Użytkownicy — zarządzanie rolami&lt;/b&gt;&lt;br&gt;Tylko rola admin ma dostęp; zwykły użytkownik otrzymuje 403. Formularze zawierają csrf_token." style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="220" y="110" width="640" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="220" y="180" width="640" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="ID" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="232" y="180" width="44" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Login" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="282" y="180" width="142" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="E-mail" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="432" y="180" width="196" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Rola" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="632" y="180" width="96" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Akcje" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="732" y="180" width="120" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="220" y="212" width="640" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="232" y="212" width="44" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="282" y="212" width="142" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="admin@kociecentrum.local" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="432" y="212" width="196" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Administrator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="632" y="212" width="96" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="Twoje konto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="732" y="212" width="120" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="220" y="270" width="640" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="232" y="270" width="44" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="anna" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="282" y="270" width="142" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="anna@example.com" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="432" y="270" width="196" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="Użytkownik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="632" y="270" width="96" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="[▼] [Zapisz]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="732" y="270" width="120" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="220" y="328" width="640" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="232" y="328" width="44" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="piotr" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="282" y="328" width="142" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="piotr@example.com" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="432" y="328" width="196" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="Administrator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="632" y="328" width="96" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="[▼] [Zapisz]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=10;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="732" y="328" width="120" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="Sekcje CRUD: koty, produkty, poradniki, opinie — formularz dodawania/edycji i przycisk Usuń&lt;br&gt;Adopcje i wiadomości — podgląd zgłoszeń i usuwanie&lt;br&gt;Każda akcja POST: akcja + id + csrf_token → 303 z komunikatem" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=14;spacingBottom=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="404" width="640" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-cart" name="cart">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="09 · Koszyk (desktop, React CartApp + fallback PHP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="622" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Koszyk 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672" y="58" width="62" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Moje konto" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Koszyk&lt;/b&gt;" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.3;fontSize=16;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=14;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="260" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="158" width="540" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Zdjęcie" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="168" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Legowisko Chmurka" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="144" y="168" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Legowiska · opis · 149,99 zł / szt." style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="144" y="190" width="300" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="3" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="144" y="212" width="56" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Zmień" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=10;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="208" y="212" width="70" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Usuń" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=10;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="286" y="212" width="60" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="449,97 zł" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=13;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=right;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="424" y="212" width="140" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="540" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="Zdjęcie" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=none;strokeWidth=0;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="280" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Drapak Skyline" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=14;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="144" y="280" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Drapaki · opis · 299,00 zł / szt." style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="144" y="302" width="300" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="1" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="144" y="324" width="56" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Zmień" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=10;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="208" y="324" width="70" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Usuń" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=10;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="286" y="324" width="60" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="299,00 zł" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=13;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=right;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="424" y="324" width="140" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="&lt;b&gt;Podsumowanie&lt;/b&gt;&lt;br&gt;Liczba produktów: 4&lt;br&gt;Suma: 748,97 zł" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1.3;fontSize=13;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingRight=16;spacingTop=14;spacingBottom=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="158" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="Płatności i finalizacja zamówienia są poza zakresem projektu.&lt;br&gt;Ilość 1–99 walidowana po stronie serwera." style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff8e6;strokeColor=#b45309;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#92400e;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=9;spacingBottom=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="540" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Kontynuuj zakupy" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="160" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="Wyczyść koszyk" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="212" y="460" width="160" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-mobile" name="mobile">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="10 · Widok mobilny (≤ 640 px): lista/sklep i koszyk" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="104" width="300" height="374" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="94" y="120" width="272" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="☰  Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="106" y="120" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="♡" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="328" y="127" width="30" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Nagłówek H1&lt;/b&gt;&lt;br&gt;krótki opis" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1;fontSize=12;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="94" y="170" width="272" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Karta kota (1 kolumna)&lt;br&gt;zdjęcie · imię · rasa · status&lt;br&gt;Poznaj i adoptuj" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="94" y="252" width="272" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Karta produktu&lt;br&gt;zdjęcie · cena · Dodaj do koszyka" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="94" y="352" width="272" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;Zmiany mobilne:&lt;/b&gt;&lt;br&gt;• menu zwijane (hamburger) ≤ 900 px&lt;br&gt;• karty w 1 kolumnie ≤ 1024 px&lt;br&gt;• przyciski i pola formularzy na pełną szerokość ≤ 640 px&lt;br&gt;• nazwa marki ukryta ≤ 480 px&lt;br&gt;• koszyk: kontrolki ilości w jednej linii, cena pod nimi" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="112" width="400" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="480" y="276" width="300" height="256" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Koszyk (2)  ← wróć" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="490" y="288" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Legowisko Chmurka&lt;br&gt;ilość [3] [Zmień] [Usuń]&lt;br&gt;449,97 zł" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="330" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Suma: 748,97 zł&lt;br&gt;[Wyczyść koszyk]" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="438" width="280" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-states" name="states">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="11 · Stany błędów, walidacja i komunikaty" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Walidacja formularza (błędy pól)&lt;/b&gt;&lt;br&gt;⚠ Popraw dane rejestracji:&lt;br&gt;• Login może mieć maksymalnie 50 znaków.&lt;br&gt;• Podaj poprawny adres e-mail.&lt;br&gt;• Hasło musi mieć co najmniej 8 znaków.&lt;br&gt;&lt;br&gt;Pola z błędem: czerwona obwódka + opis pod polem" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff7f7;strokeColor=#b91c1c;strokeWidth=1.3;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingRight=16;spacingTop=14;spacingBottom=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="106" width="400" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;Pusty koszyk&lt;/b&gt;&lt;br&gt;Koszyk jest pusty&lt;br&gt;Dodaj produkty ze sklepu, aby zobaczyć je tutaj." style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1.3;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingRight=16;spacingTop=14;spacingBottom=14;" vertex="1" parent="1">
+          <mxGeometry x="460" y="106" width="400" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Przejdź do sklepu" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="476" y="200" width="170" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;Błąd API / sieci&lt;/b&gt;&lt;br&gt;⚠ Nie udało się pobrać koszyka.&lt;br&gt;Komunikat z pola error odpowiedzi JSON." style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff7f7;strokeColor=#b91c1c;strokeWidth=1.3;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingRight=16;spacingTop=14;spacingBottom=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="342" width="400" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Spróbuj ponownie" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="56" y="440" width="170" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;Strona 404&lt;/b&gt;&lt;br&gt;Ups! Nie znaleziono strony&lt;br&gt;Wróć na stronę główną lub przejdź do listy kotów." style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.3;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=16;spacingRight=16;spacingTop=14;spacingBottom=14;" vertex="1" parent="1">
+          <mxGeometry x="460" y="342" width="400" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Strona główna" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=10;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="476" y="440" width="110" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=10;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="596" y="440" width="70" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=10;fontStyle=0;fontColor=#0f4761;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="676" y="440" width="66" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-blog" name="blog">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="12 · Blog (poradnik) i formularz kontaktowy" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="45" width="860" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f1f5;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="50" width="848" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Kocie Centrum" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=1;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="112" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Start" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="58" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Koty" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="58" width="58" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Poradnik" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#cfe7f2;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="304" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Sklep" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="382" y="58" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Kontakt" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="448" y="58" width="68" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="♡ 2" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="690" y="58" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Motyw" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="58" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Zaloguj" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="500" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Poradnik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=13;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="56" y="122" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;Wpis 1: Jak przygotować mieszkanie dla kota?&lt;/b&gt;&lt;br&gt;Dom · 1 dzień temu" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="150" width="468" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Wpis 2: Najlepsze zabawy z kotem w domu&lt;/b&gt;&lt;br&gt;Zabawa · 2 tygodnie temu" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="234" width="468" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;Wpis 3: Czy karma mokra powinna dominować?&lt;/b&gt;&lt;br&gt;Żywienie · 2 miesiące temu" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="318" width="468" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;Wpis 4: Jak oswoić kota z transporterem?&lt;/b&gt;&lt;br&gt;Pielęgnacja · 1 rok temu" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="402" width="468" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.3;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="108" width="300" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Kontakt" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=13;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="122" width="264" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Imię *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="148" width="264" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="np. Anna" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="164" width="264" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Adres e-mail *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="204" width="264" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="anna@example.com" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="220" width="264" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Temat" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="260" width="264" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="Pytanie" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="276" width="264" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="Treść wiadomości *" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="316" width="264" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Treść wiadomości..." style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="578" y="332" width="264" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="csrf_token (ukryte pole) · walidacja e-maila" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=9;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="396" width="264" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="Wyślij wiadomość" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="420" width="170" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="Formularz kontaktowy: walidacja e-maila, CSRF, zapis w contact_messages, komunikat po przekierowaniu ?wyslano=1" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="522" width="820" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="26" y="574" width="848" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Stopka: linki do sekcji | Regulamin | Kontakt | © Kocie Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#475569;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="585" width="816" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

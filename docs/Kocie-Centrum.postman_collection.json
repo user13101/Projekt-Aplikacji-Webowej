@@ -1,0 +1,471 @@
+{
+  "info": {
+    "name": "Kocie Centrum API",
+    "description": "Kolekcja REST API Kocie Centrum. Najpierw wywołaj GET /auth/me, aby pobrać sesję i token CSRF, a następnie używaj nagłówka X-CSRF-Token w operacjach zapisu. Edycja i usuwanie kotów/produktów wymagają roli admin lub bycia właścicielem rekordu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/kocie-centrum/api"
+    },
+    {
+      "key": "csrfToken",
+      "value": ""
+    },
+    {
+      "key": "login",
+      "value": "api_user"
+    },
+    {
+      "key": "email",
+      "value": "api_user@example.com"
+    },
+    {
+      "key": "password",
+      "value": "TestHaslo123!"
+    },
+    {
+      "key": "catId",
+      "value": "1"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    },
+    {
+      "key": "adminLogin",
+      "value": "admin"
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "API root",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Pobierz sesję i token CSRF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.csrf_token) {",
+                  "  pm.collectionVariables.set('csrfToken', data.csrf_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Rejestracja",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"login\":\"{{login}}\",\"email\":\"{{email}}\",\"password\":\"{{password}}\",\"password_confirm\":\"{{password}}\"}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Logowanie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"login\":\"{{login}}\",\"password\":\"{{password}}\"}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Logowanie administratora",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"login\":\"{{adminLogin}}\",\"password\":\"{{adminPassword}}\"}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Wylogowanie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Koty",
+      "item": [
+        {
+          "name": "Lista kotów",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cats"
+          }
+        },
+        {
+          "name": "Wyszukiwanie kotów",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cats?q=Luna&status=Dost%C4%99pny"
+          }
+        },
+        {
+          "name": "Profil kota",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cats/{{catId}}"
+          }
+        },
+        {
+          "name": "Dodanie kota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Api Kot\",\"breed\":\"Testowa\",\"age\":3,\"temperament\":\"Spokojny\",\"status\":\"Dostępny\",\"short_description\":\"Krótki opis\",\"description\":\"Pełny opis\",\"image\":\"assets/img/cat.svg\",\"featured\":false}"
+            },
+            "url": "{{baseUrl}}/cats"
+          }
+        },
+        {
+          "name": "Aktualizacja kota",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"Zarezerwowany\"}"
+            },
+            "url": "{{baseUrl}}/cats/{{catId}}"
+          }
+        },
+        {
+          "name": "Usunięcie kota",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/cats/{{catId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Produkty",
+      "item": [
+        {
+          "name": "Lista produktów",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Szczegóły produktu",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Dodanie produktu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Api Produkt\",\"category\":\"Test\",\"description\":\"Opis produktu\",\"price\":\"49,99\",\"image\":\"assets/img/koc.jpg\",\"featured\":false}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Aktualizacja produktu",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\":\"59,50\",\"featured\":true}"
+            },
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Usunięcie produktu",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Koszyk",
+      "item": [
+        {
+          "name": "Pobierz koszyk",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cart"
+          }
+        },
+        {
+          "name": "Dodaj produkt do koszyka",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"product_id\":1,\"quantity\":1}"
+            },
+            "url": "{{baseUrl}}/cart/items"
+          }
+        },
+        {
+          "name": "Pobierz pozycję koszyka",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cart/items/1"
+          }
+        },
+        {
+          "name": "Zmień ilość w koszyku",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":5}"
+            },
+            "url": "{{baseUrl}}/cart/items/1"
+          }
+        },
+        {
+          "name": "Usuń pozycję z koszyka",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/cart/items/1"
+          }
+        },
+        {
+          "name": "Wyczyść koszyk",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/cart"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Adopcje i kontakt",
+      "item": [
+        {
+          "name": "Zgłoszenie adopcyjne",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"cat_id\":1,\"name\":\"Jan Testowy\",\"email\":\"jan@example.com\",\"phone\":\"500600700\",\"city\":\"Warszawa\",\"message\":\"Chcę adoptować kota.\"}"
+            },
+            "url": "{{baseUrl}}/adoption-requests"
+          }
+        },
+        {
+          "name": "Wiadomość kontaktowa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Anna Testowa\",\"email\":\"anna@example.com\",\"topic\":\"Pytanie\",\"content\":\"Treść wiadomości.\"}"
+            },
+            "url": "{{baseUrl}}/contact-messages"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Treści publiczne",
+      "item": [
+        {
+          "name": "Lista wpisów bloga",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/blog-posts"
+          }
+        },
+        {
+          "name": "Pojedynczy wpis bloga",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/blog-posts/1"
+          }
+        },
+        {
+          "name": "Lista opinii",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/testimonials"
+          }
+        }
+      ]
+    }
+  ]
+}
