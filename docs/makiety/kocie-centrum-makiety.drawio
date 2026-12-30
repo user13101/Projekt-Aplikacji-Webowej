@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" value="01 · Strona główna (desktop)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxCell id="2" value="01 · Strona główna (komputer)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
         </mxCell>
         <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
@@ -40,7 +40,7 @@
         <mxCell id="13" value="Zaloguj" style="rounded=1;absoluteArcSize=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="794" y="58" width="72" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="14" value="&lt;b&gt;Nagłówek H1&lt;/b&gt;&lt;br&gt;Krótki opis portalu i CTA" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.5;fontSize=15;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=18;spacingRight=18;spacingTop=16;spacingBottom=16;" vertex="1" parent="1">
+        <mxCell id="14" value="&lt;b&gt;Nagłówek H1&lt;/b&gt;&lt;br&gt;Krótki opis portalu i przyciski akcji" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eef7fb;strokeColor=#0f4761;strokeWidth=1.5;fontSize=15;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=18;spacingRight=18;spacingTop=16;spacingBottom=16;" vertex="1" parent="1">
           <mxGeometry x="40" y="108" width="440" height="160" as="geometry" />
         </mxCell>
         <mxCell id="15" value="Wylosuj kota" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#0f4761;strokeColor=#0f4761;strokeWidth=1.2;fontSize=12;fontStyle=0;fontColor=#ffffff;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
@@ -656,7 +656,7 @@
         <mxCell id="15" value="Załóż konto w Kocim Centrum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=19;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="260" y="120" width="380" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="16" value="Login *  (max 50 znaków, unikalny)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxCell id="16" value="Login * (maks. 50 znaków, unikalny)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="270" y="160" width="360" height="14" as="geometry" />
         </mxCell>
         <mxCell id="17" value="np. anna" style="rounded=1;absoluteArcSize=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;spacingLeft=10;spacingRight=10;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
@@ -956,7 +956,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" value="09 · Koszyk (desktop, React CartApp + fallback PHP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxCell id="2" value="09 · Koszyk (komputer, React CartApp + wersja zapasowa PHP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1;fontSize=20;fontStyle=1;fontColor=#0f4761;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="26" y="8" width="840" height="28" as="geometry" />
         </mxCell>
         <mxCell id="3" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
@@ -1099,7 +1099,7 @@
         <mxCell id="10" value="Karta produktu&lt;br&gt;zdjęcie · cena · Dodaj do koszyka" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="94" y="352" width="272" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="11" value="&lt;b&gt;Zmiany mobilne:&lt;/b&gt;&lt;br&gt;• menu zwijane (hamburger) ≤ 900 px&lt;br&gt;• karty w 1 kolumnie ≤ 1024 px&lt;br&gt;• przyciski i pola formularzy na pełną szerokość ≤ 640 px&lt;br&gt;• nazwa marki ukryta ≤ 480 px&lt;br&gt;• koszyk: kontrolki ilości w jednej linii, cena pod nimi" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=12;" vertex="1" parent="1">
+        <mxCell id="11" value="&lt;b&gt;Zmiany mobilne:&lt;/b&gt;&lt;br&gt;• menu zwijane (przycisk menu) ≤ 900 px&lt;br&gt;• karty w 1 kolumnie ≤ 1024 px&lt;br&gt;• przyciski i pola formularzy na pełną szerokość ≤ 640 px&lt;br&gt;• nazwa marki ukryta ≤ 480 px&lt;br&gt;• koszyk: kontrolki ilości w jednej linii, cena pod nimi" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f4761;strokeWidth=1.2;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=top;spacing=0;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=12;" vertex="1" parent="1">
           <mxGeometry x="420" y="112" width="400" height="124" as="geometry" />
         </mxCell>
         <mxCell id="12" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0f4761;strokeWidth=1.5;fontSize=11;fontStyle=0;fontColor=#0f172a;fontFamily=DejaVu Sans;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
