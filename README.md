@@ -24,6 +24,6 @@ npm run build
 
 ## Dokumentacja
 
-- [Dokumentacja](docs/Dokumentacja.docx) (W trakcie przygotowywania)
-- [Prezentacja](docs/Prezentacja.pptx) (W trakcie przygotowywania)
+- [Dokumentacja](docs/Dokumentacja.pdf)
+- [Prezentacja](docs/Prezentacja.pptx)
 - [Kolekcja Postman](docs/Kocie-Centrum.postman_collection.json)
